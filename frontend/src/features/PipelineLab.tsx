@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 import { FocusTabs } from "./ReleaseStudio";
 /** Interactive execution traces from the fitted preprocessing pipeline. */
 
@@ -498,14 +499,14 @@ function GradientPlayback({
         )}
         <path d="M40 30 V220 H560"
           stroke="#64748b" fill="none" />
-        <path d={curve} stroke="#24634f"
+        <path d={curve} stroke={themeColors.burgundy}
           strokeWidth="3" fill="none" />
 
         {result.observations.map((row, i) =>
           <circle key={i}
             cx={40 + (row.x + 2.5) * 104}
             cy={220 - row.y * 190}
-            r="6" fill={row.y ? "#a45b35" : "#24634f"} />
+            r="6" fill={row.y ? themeColors.sandDark : themeColors.burgundy} />
         )}
 
         <text x="300" y="250" fontSize="12"
@@ -537,13 +538,13 @@ function GradientPlayback({
         role="img" aria-label="Recorded gradient descent loss">
         <path d="M40 20 V160 H560"
           fill="none" stroke="#94a3b8" />
-        <path d={lossPath} fill="none" stroke="#24634f"
+        <path d={lossPath} fill="none" stroke={themeColors.burgundy}
           strokeWidth="3" />
         <circle
           cx={40 + player.index * 520 /
             (result.history.length - 1)}
           cy={160 - current.loss / maxLoss * 125}
-          r="6" fill="#24634f" />
+          r="6" fill={themeColors.burgundy} />
         <text x="30" y="35" textAnchor="end"
           fontSize="11">{maxLoss.toFixed(2)}</text>
         <text x="30" y="165" textAnchor="end"

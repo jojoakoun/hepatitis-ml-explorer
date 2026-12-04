@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 import { metricMeaning } from "./CompactScience";
 /** Interactive cost analysis and verified release evidence. */
 
@@ -229,13 +230,13 @@ export function CostStudio({ evidence }: {
             {
               name: "Use the model",
               value: withModel,
-              color: "#24634f",
+              color: themeColors.burgundy,
               rate: flagged / count
             },
             {
               name: "Review everything",
               value: reviewAll,
-              color: "#a45b35",
+              color: themeColors.sandDark,
               rate: 1
             }
           ].map(row =>
@@ -490,10 +491,10 @@ export function EvaluationCard({ evidence }: {
             <line x1="40" x2="560" y1="52" y2="52"
               stroke="#e2e8f0" strokeWidth="8" />
             <line x1={40 + low * 520} x2={40 + high * 520}
-              y1="52" y2="52" stroke="#759b83"
+              y1="52" y2="52" stroke={themeColors.rosewood}
               strokeWidth="10" strokeLinecap="round" />
             <circle cx={40 + test.F1 * 520} cy="52" r="9"
-              fill="#24634f" stroke="white" strokeWidth="2" />
+              fill={themeColors.burgundy} stroke="white" strokeWidth="2" />
             <text x={40 + low * 520} y="30"
               textAnchor="middle">{low.toFixed(4)}</text>
             <text x={40 + high * 520} y="30"

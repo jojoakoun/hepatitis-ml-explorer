@@ -47,13 +47,13 @@
 }
 
 .scene-expand {
-  color: #24634f;
+  color: var(--theme-burgundy);
   font-weight: 700;
 }
 
 .scene-deck:fullscreen {
   display: block;
-  background: #f6f5f0;
+  background: var(--theme-ivory);
   padding: clamp(24px, 5vw, 80px);
   overflow: auto;
 }
@@ -118,7 +118,7 @@
 }
 
 .decision-control strong {
-  color: #24634f;
+  color: var(--theme-burgundy);
   font-size: 1.5rem;
 }
 
@@ -138,11 +138,11 @@
 
 .decision-formula {
   padding: 18px;
-  background: #f6f5f0;
+  background: var(--theme-ivory);
   border-radius: 8px;
   margin: 16px 0;
   font-family: "JetBrains Mono", monospace;
-  color: #183c32;
+  color: var(--theme-burgundy);
   overflow-wrap: anywhere;
 }
 
@@ -191,7 +191,7 @@
 }
 
 .decision-json {
-  background: #183c32;
+  background: var(--theme-burgundy);
   color: white;
   border-radius: 10px;
   padding: 24px;
@@ -212,9 +212,9 @@
 }
 
 .focus-navigation button[aria-pressed="true"] {
-  background: #24634f;
+  background: var(--theme-burgundy);
   color: white;
-  border-color: #24634f;
+  border-color: var(--theme-burgundy);
 }
 
 .focus-content {

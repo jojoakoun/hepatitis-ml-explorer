@@ -32,7 +32,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #527663;
+  border-bottom: 1px solid var(--theme-shade765262);
 }
 
 .sidebar-brand strong {
@@ -42,15 +42,15 @@
 
 .sidebar-collapse {
   flex-shrink: 0;
-  background: #31584b;
-  border: 1px solid #527663;
+  background: var(--theme-shade583143);
+  border: 1px solid var(--theme-shade765262);
   color: white;
   font-size: 1.6rem;
   padding: 5px 12px;
 }
 
 .sidebar-collapse:hover {
-  background: #527663;
+  background: var(--theme-shade765262);
   color: white;
 }
 
@@ -103,11 +103,11 @@
 }
 
 .gallery-card:hover {
-  box-shadow: 0 8px 20px rgba(24,60,50,.07);
+  box-shadow: 0 8px 20px rgba(84,40,60,.07);
 }
 
 .gallery-number {
-  background: #e7eee3;
+  background: var(--theme-shadeeee3e8);
   color: var(--forest);
   padding: 8px 12px;
   border-radius: 6px;
@@ -183,7 +183,7 @@
 
 .visual-track {
   grid-column: 1 / -1;
-  background: #e7eee3;
+  background: var(--theme-shadeeee3e8);
   height: 16px;
   border-radius: 5px;
   overflow: hidden;

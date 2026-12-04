@@ -1,10 +1,11 @@
+import { themeColors } from "../styles/theme-colors";
 /** Interactive visual explanations of recorded model evidence. */
 
 import { useState } from "react";
 import type { Evidence } from "../services/api";
 
-const FOREST = "#24634F";
-const COPPER = "#B86B43";
+const FOREST = themeColors.burgundy;
+const COPPER = themeColors.sandDark;
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
 export function CalibrationExplorer({ evidence }: {
@@ -61,10 +62,10 @@ export function CalibrationExplorer({ evidence }: {
               <g key={tick}>
                 <line x1={x(0)} x2={x(1)}
                   y1={y(tick)} y2={y(tick)}
-                  stroke="#e1e7df" />
+                  stroke={themeColors.softRose} />
                 <line x1={x(tick)} x2={x(tick)}
                   y1={y(1)} y2={y(0)}
-                  stroke="#e1e7df" />
+                  stroke={themeColors.softRose} />
                 <text x={x(tick)} y="374"
                   textAnchor="middle">
                   {Math.round(tick * 100)}%
@@ -101,7 +102,7 @@ export function CalibrationExplorer({ evidence }: {
                 cx={x(row.Mean_Probability)}
                 cy={y(row.Observed_Rate)}
                 r={5 + Math.sqrt(row.Records) * 2}
-                fill={selected === i ? COPPER : "#759B83"}
+                fill={selected === i ? COPPER : themeColors.rosewood}
                 opacity={selected === i ? 1 : .5}>
                 <title>
                   {interval(row.Mean_Probability)}
@@ -228,7 +229,7 @@ export function SigmoidVisual({
           <g key={tick}>
             <line x1="60" x2="560"
               y1={y(tick)} y2={y(tick)}
-              stroke="#e1e7df" />
+              stroke={themeColors.softRose} />
             <text x="50" y={y(tick) + 4}
               textAnchor="end">
               {Math.round(tick * 100)}%

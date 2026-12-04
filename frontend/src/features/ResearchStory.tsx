@@ -1,3 +1,5 @@
+import { AlgorithmGallery } from "../components/AlgorithmGallery";
+import { themeColors } from "../styles/theme-colors";
 import { CandidateChart } from "./CompactScience";
 import { SceneDeck, EditorialPhoto } from "../components/PresentationStudio";
 /** Narrative model comparisons and educational monitoring examples. */
@@ -193,31 +195,7 @@ export function CandidateComparison({
 <>
     {(section === "all" || section === "algorithms") && (
     <div data-scene="Candidate algorithms">
-      <div className="research-photo"><div className="editorial-copy">
-        <p className="eyebrow">02 · Introduce learning</p>
-        <h2>Can a trained model outperform simple rules?</h2>
-        <p>
-          Five algorithms. Shared training folds.
-          One primary model-selection metric.
-        </p>
-      </div>
-                <EditorialPhoto
-                  file="studio-analysis.jpg"
-                  alt="Computer screen displaying data analysis"
-                  credit="Nataliya Vaitkevich / Pexels"
-                  href="https://www.pexels.com/photo/a-notebook-beside-a-laptop-with-graphs-6120209/"
-                />
-                </div>
-
-      <div className="candidate-cards">
-        {Object.entries(modelDescriptions).map(([name, text]) =>
-          <article key={name}>
-            <h3>{name}</h3>
-            <p>{text}</p>
-          </article>
-        )}
-      </div>
-
+<AlgorithmGallery descriptions={modelDescriptions} />
 </div>
   )}
 {(section === "all" || section === "charts") && (
@@ -406,9 +384,9 @@ export function DriftStory({ capacity }: {
         <path d="M45 40 V230 H555"
           fill="none" stroke="#94a3b8" />
         <path d={curve(0)}
-          stroke="#24634f" strokeWidth="3" fill="none" />
+          stroke={themeColors.burgundy} strokeWidth="3" fill="none" />
         <path d={curve(shift)}
-          stroke="#a45b35" strokeWidth="3"
+          stroke={themeColors.sandDark} strokeWidth="3"
           strokeDasharray="7 4" fill="none" />
         <text x="300" y="263" fontSize="13"
           textAnchor="middle">Input feature X</text>

@@ -1,12 +1,12 @@
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #183c32;
-  background: #f6f5f0;
-  --navy: #183c32;
-  --teal: #24634f;
-  --amber: #a45b35;
+  color: var(--theme-burgundy);
+  background: var(--theme-ivory);
+  --navy: var(--theme-burgundy);
+  --teal: var(--theme-burgundy);
+  --amber: var(--theme-sandDark);
   --slate: #59647c;
-  --canvas: #f6f5f0;
+  --canvas: var(--theme-ivory);
   --line: #e1e4ef;
 }
 
@@ -35,7 +35,7 @@ button, select {
 }
 
 button:focus-visible, input:focus-visible, select:focus-visible {
-  outline-color: #759b83;
+  outline-color: var(--theme-rosewood);
 }
 
 .layout {
@@ -93,7 +93,7 @@ nav button:hover:not(.active) {
 }
 
 nav button.active {
-  background: #24634f;
+  background: var(--theme-burgundy);
   color: white;
 }
 
@@ -116,7 +116,7 @@ nav button.active {
 }
 
 .progress { margin: 9px 0 14px; height: 3px; }
-.progress div { background: #24634f; }
+.progress div { background: var(--theme-burgundy); }
 
 .chapter {
   min-height: 0;
@@ -145,7 +145,7 @@ footer button, .scene-footer button {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 3px 15px #183c3205;
+  box-shadow: 0 3px 15px var(--theme-shade54283c05);
   padding: 20px;
 }
 
@@ -191,9 +191,9 @@ footer button, .scene-footer button {
 }
 
 .scene-navigation button.selected {
-  background: #e7eee3;
-  color: #183c32;
-  border-color: #759b83;
+  background: var(--theme-shadeeee3e8);
+  color: var(--theme-burgundy);
+  border-color: var(--theme-rosewood);
 }
 
 .scene-scroll {
@@ -288,8 +288,8 @@ footer button, .scene-footer button {
 .photo-fallback {
   min-height: 180px;
   border-radius: 12px;
-  background: #e7eee3;
-  color: #183c32;
+  background: var(--theme-shadeeee3e8);
+  color: var(--theme-burgundy);
   display: grid;
   place-content: center;
 }
@@ -317,11 +317,11 @@ footer button, .scene-footer button {
   font-family: "Space Grotesk", sans-serif;
   font-size: 3rem;
   font-weight: 700;
-  color: #24634f;
+  color: var(--theme-burgundy);
   letter-spacing: -.06em;
 }
 
-.constraint-value.orange { color: #a45b35; }
+.constraint-value.orange { color: var(--theme-sandDark); }
 
 .constraint-card label {
   display: block;
@@ -364,7 +364,7 @@ footer button, .scene-footer button {
 
 .review-seat.allocated i,
 .review-seat.allocated::after {
-  background: #24634f;
+  background: var(--theme-burgundy);
 }
 
 .positive-grid {
@@ -397,7 +397,7 @@ footer button, .scene-footer button {
 
 .positive-person.required i,
 .positive-person.required::after {
-  background: #b86b43;
+  background: var(--theme-sandDark);
 }
 
 .constraint-count {
@@ -412,10 +412,10 @@ footer button, .scene-footer button {
 
 .constraint-card code, .constraint-result code {
   display: block;
-  background: #f6f5f0;
+  background: var(--theme-ivory);
   padding: 10px;
   border-radius: 6px;
-  color: #183c32;
+  color: var(--theme-burgundy);
   font-size: .75rem;
   overflow-wrap: anywhere;
 }
@@ -438,7 +438,7 @@ footer button, .scene-footer button {
 
 .constraint-result strong {
   display: block;
-  color: #24634f;
+  color: var(--theme-burgundy);
   font-size: 1.8rem;
 }
 
@@ -447,29 +447,29 @@ footer button, .scene-footer button {
   color: var(--slate);
 }
 
-.learning-panel { background: #f6f5f0; }
+.learning-panel { background: var(--theme-ivory); }
 
-.lab-architecture { background: #f6f5f0; }
+.lab-architecture { background: var(--theme-ivory); }
 
 .lab-node.lab-active {
-  background: #24634f;
-  border-color: #24634f;
+  background: var(--theme-burgundy);
+  border-color: var(--theme-burgundy);
 }
 
 .lab-node.lab-active small,
 .lab-node.lab-active span {
-  color: #e3ebe1;
+  color: var(--theme-shadeebe1e5);
 }
 
 .score-hero {
-  background: #183c32;
+  background: var(--theme-burgundy);
 }
 
-.score-hero strong { color: #b9cfc0; }
-.score-meter div { background: #759b83; }
+.score-hero strong { color: var(--theme-shadecfb9c3); }
+.score-meter div { background: var(--theme-rosewood); }
 
 .research-fill:not(.baseline-fill):not(.warning-fill) {
-  background: #24634f;
+  background: var(--theme-burgundy);
 }
 
 @keyframes scene-in {

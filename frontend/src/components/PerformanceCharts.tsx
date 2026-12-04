@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 import { TuningComparison } from "./TuningComparison";
 /** Visualize recorded model and threshold comparisons. */
 
@@ -20,9 +21,9 @@ import {
 import type { Evidence } from "../services/api";
 import candidates from "../evidence/candidate-evidence.json";
 
-const FOREST = "#183C32";
-const COPPER = "#B86B43";
-const SAGE = "#759B83";
+const FOREST = themeColors.burgundy;
+const COPPER = themeColors.sandDark;
+const SAGE = themeColors.rosewood;
 const SLATE = "#64748B";
 
 const pct = (value: number) =>
@@ -103,10 +104,10 @@ export function ThresholdPerformance({ evidence }: {
       </div>
 
       <div className="performance-chart">
-        <div className="responsive-chart-canvas"><ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%">
           <LineChart data={rows}
             margin={{ top: 15, right: 28, bottom: 15, left: 10 }}>
-            <CartesianGrid stroke="#E2E7E1"
+            <CartesianGrid stroke={themeColors.shadee7e1e4}
               strokeDasharray="3 3" />
             <XAxis type="number" dataKey="Threshold"
               domain={[0, 1]}
@@ -129,7 +130,7 @@ export function ThresholdPerformance({ evidence }: {
               />
             )}
           </LineChart>
-        </ResponsiveContainer></div>
+        </ResponsiveContainer>
       </div>
 
       <div className="threshold-control">

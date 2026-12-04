@@ -21,10 +21,10 @@
 }
 
 .compact-reading {
-  border-left: 3px solid #759b83;
+  border-left: 3px solid var(--theme-rosewood);
   padding: 12px 16px;
   margin-block: 16px;
-  background: #f0f4ed;
+  background: var(--theme-shadef4edf0);
   font-size: .9rem;
   line-height: 1.6;
 }
@@ -35,13 +35,13 @@
 
 .metric-meaning {
   font-size: .8rem;
-  color: #58655e;
+  color: var(--theme-muted);
   line-height: 1.5;
   margin: 8px 0 0;
 }
 
 .dataset-origin {
-  background: #183c32;
+  background: var(--theme-burgundy);
   color: white;
   padding: 16px;
   text-align: center;
@@ -51,7 +51,7 @@
 
 .dataset-arrow {
   text-align: center;
-  color: #24634f;
+  color: var(--theme-burgundy);
   padding: 8px;
 }
 
@@ -84,17 +84,17 @@
   display: grid;
   text-align: left;
   gap: 10px;
-  border: 1px solid #dfe5dc;
+  border: 1px solid var(--theme-shadee5dce0);
   border-radius: 8px;
   background: white;
-  color: #183c32;
+  color: var(--theme-burgundy);
   padding: 16px;
 }
 
 .dataset-actions button.current {
-  border-color: #24634f;
-  background: #e3ebe1;
-  box-shadow: 0 0 0 3px #759b8330;
+  border-color: var(--theme-burgundy);
+  background: var(--theme-shadeebe1e5);
+  box-shadow: 0 0 0 3px var(--theme-shade85546b30);
 }
 
 .dataset-actions button span {
@@ -113,8 +113,8 @@
 }
 
 .compact-folds .cv-current {
-  background: #b86b43;
-  box-shadow: 0 0 0 3px #b86b4333;
+  background: var(--theme-sandDark);
+  box-shadow: 0 0 0 3px var(--theme-shade94683d33);
 }
 
 .compact-pipeline .lab-architecture {
@@ -125,7 +125,7 @@
 .compact-pipeline .lab-branches details {
   margin-top: 8px;
   padding: 10px;
-  background: #edf3ee;
+  background: var(--theme-shadef3edf0);
   border-radius: 6px;
 }
 
@@ -169,10 +169,10 @@
 
 @keyframes cv-pulse {
   from {
-    box-shadow: 0 0 0 2px #b86b4330;
+    box-shadow: 0 0 0 2px var(--theme-shade94683d30);
   }
   to {
-    box-shadow: 0 0 0 5px #b86b4360;
+    box-shadow: 0 0 0 5px var(--theme-shade94683d60);
   }
 }
 
@@ -226,7 +226,7 @@
 
 .dataset-animation input[type="range"] {
   width: 100%;
-  accent-color: #24634f;
+  accent-color: var(--theme-burgundy);
 }
 
 @media (prefers-reduced-motion: reduce) {

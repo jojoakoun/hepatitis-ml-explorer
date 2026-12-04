@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 /** Personal reflection on the completed research project. */
 
 import release from "../evidence/release-evidence.json";
@@ -97,7 +98,7 @@ export default function LearningReflection() {
             <div className="reflection-track">
               <div style={{
                 width: "35.42%",
-                background: "#B86B43"
+                background: themeColors.sandDark
               }} />
             </div>
           </div>

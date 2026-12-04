@@ -1,19 +1,19 @@
 /* Research workspace: Forest, ivory and copper. */
 
 :root {
-  --navy: #183c32;
-  --teal: #24634f;
-  --amber: #a45b35;
-  --slate: #58655e;
-  --canvas: #f6f5f0;
-  --line: #dfe5dc;
-  --forest: #183c32;
-  --copper: #b86b43;
-  --sage: #759b83;
+  --navy: var(--theme-burgundy);
+  --teal: var(--theme-burgundy);
+  --amber: var(--theme-sandDark);
+  --slate: var(--theme-muted);
+  --canvas: var(--theme-ivory);
+  --line: var(--theme-shadee5dce0);
+  --forest: var(--theme-burgundy);
+  --copper: var(--theme-sandDark);
+  --sage: var(--theme-rosewood);
   --header-height: 88px;
 
   font-family: "DM Sans", sans-serif;
-  color: #202b26;
+  color: var(--theme-shade2b2025);
   background: var(--canvas);
 }
 
@@ -98,7 +98,7 @@ body { background: var(--canvas); }
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  background: #e3ebe1;
+  background: var(--theme-shadeebe1e5);
   color: var(--forest);
   display: grid;
   place-items: center;
@@ -123,7 +123,7 @@ body { background: var(--canvas); }
 }
 
 .sidebar-label {
-  color: #b9cfc0;
+  color: var(--theme-shadecfb9c3);
   text-transform: uppercase;
   letter-spacing: .11em;
   font-size: .67rem;
@@ -141,7 +141,7 @@ body { background: var(--canvas); }
   align-items: center;
   text-align: left;
   gap: 12px;
-  color: #e4eee6;
+  color: var(--theme-shadeeee4e8);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 9px;
@@ -152,25 +152,25 @@ body { background: var(--canvas); }
 }
 
 .workspace-sidebar nav button.active {
-  background: #31584b;
-  border-color: #527663;
+  background: var(--theme-shade583143);
+  border-color: var(--theme-shade765262);
   color: white;
 }
 
 .workspace-sidebar nav button:hover {
-  background: #31584b;
+  background: var(--theme-shade583143);
 }
 
 .navigation-number {
   font-family: "JetBrains Mono", monospace;
   font-size: .75rem;
-  color: #b9cfc0;
+  color: var(--theme-shadecfb9c3);
 }
 
 .workspace-sidebar-end {
   margin-top: auto;
   padding-top: 24px;
-  border-top: 1px solid #527663;
+  border-top: 1px solid var(--theme-shade765262);
   display: grid;
   gap: 9px;
   font-size: .78rem;
@@ -244,7 +244,7 @@ body { background: var(--canvas); }
 }
 
 .workspace-primary:hover {
-  background: #24634f;
+  background: var(--theme-burgundy);
   color: white;
 }
 
@@ -268,7 +268,7 @@ body { background: var(--canvas); }
 }
 
 .workspace-photo-fallback {
-  background: #e3ebe1;
+  background: var(--theme-shadeebe1e5);
   color: var(--forest);
   min-height: 280px;
   display: grid;
@@ -341,7 +341,7 @@ body { background: var(--canvas); }
 }
 
 .overview-workflow button:hover {
-  background: #edf2ea;
+  background: var(--theme-shadef2eaee);
   border-color: var(--sage);
 }
 
@@ -369,7 +369,7 @@ body { background: var(--canvas); }
 
 .workspace-takeaway {
   border-left: 3px solid var(--sage);
-  background: #f0f4ed;
+  background: var(--theme-shadef4edf0);
   border-radius: 0 8px 8px 0;
   padding: 20px;
   margin-top: 24px;
@@ -437,7 +437,7 @@ body { background: var(--canvas); }
 }
 
 .studio-workspace .scene-navigation button.selected {
-  background: #e7eee3;
+  background: var(--theme-shadeeee3e8);
   border-color: var(--sage);
   color: var(--forest);
 }

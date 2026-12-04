@@ -1,0 +1,43 @@
+/* Burgundy and Sand design tokens */
+
+:root {
+  --theme-burgundy: #54283c;
+  --theme-rosewood: #85546b;
+  --theme-sand: #b68b59;
+  --theme-sandDark: #94683d;
+  --theme-ivory: #f7f3ef;
+  --theme-white: #ffffff;
+  --theme-text: #382630;
+  --theme-muted: #796b72;
+  --theme-border: #e5dcd6;
+  --theme-softRose: #eee2e7;
+  --theme-softSand: #eee4d5;
+  --theme-success: #28704c;
+  --theme-danger: #ad3434;
+  --theme-warning: #835914;
+  --theme-shadee7e1e4: #e7e1e4;
+  --theme-shade583143: #583143;
+  --theme-shadeebe1e5: #ebe1e5;
+  --theme-shadee5dce0: #e5dce0;
+  --theme-shadef4edf0: #f4edf0;
+  --theme-shade85546b30: #85546b30;
+  --theme-shade94683d33: #94683d33;
+  --theme-shadef3edf0: #f3edf0;
+  --theme-shade94683d30: #94683d30;
+  --theme-shade94683d60: #94683d60;
+  --theme-shadeeee3e8: #eee3e8;
+  --theme-shadee7d9df: #e7d9df;
+  --theme-shade54283c05: #54283c05;
+  --theme-shadecfb9c3: #cfb9c3;
+  --theme-shade2b2025: #2b2025;
+  --theme-shadeeee4e8: #eee4e8;
+  --theme-shade765262: #765262;
+  --theme-shadef2eaee: #f2eaee;
+  --theme-shadeb9487b: #b9487b;
+  --theme-shadef2e0e8: #f2e0e8;
+  --theme-shadee0b8ca: #e0b8ca;
+  --theme-shadef5edf1: #f5edf1;
+  --theme-shadee0afc5: #e0afc5;
+  --theme-shaded7a6bc: #d7a6bc;
+  --theme-shadef7edf2: #f7edf2;
+}

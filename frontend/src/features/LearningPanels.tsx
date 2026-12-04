@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 /** Interactive lessons using clearly labeled educational examples. */
 
 import { useState } from "react";
@@ -143,8 +144,8 @@ export function CalibrationLesson() {
           stroke="#94a3b8" strokeDasharray="5 4"/>
         <line x1={x} x2={x}
           y1={230 - predicted * 2} y2={y}
-          stroke="#a45b35" strokeDasharray="4 3"/>
-        <circle cx={x} cy={y} r="7" fill="#24634f"/>
+          stroke={themeColors.sandDark} strokeDasharray="4 3"/>
+        <circle cx={x} cy={y} r="7" fill={themeColors.burgundy}/>
         <text x="174" y="263" fontSize="11"
           textAnchor="middle">Mean predicted score</text>
         <text x="12" y="130" fontSize="11"
@@ -224,16 +225,16 @@ export function ThresholdLesson() {
         role="img" aria-label="Synthetic score distribution">
         <rect x={20 + threshold * 300}
           y="10" width={(1 - threshold) * 300}
-          height="85" fill="#a45b35" opacity=".10"/>
+          height="85" fill={themeColors.sandDark} opacity=".10"/>
         <line x1={20 + threshold * 300}
           x2={20 + threshold * 300}
-          y1="10" y2="95" stroke="#a45b35"
+          y1="10" y2="95" stroke={themeColors.sandDark}
           strokeDasharray="4 3"/>
         {examples.map((row, i) =>
           <circle key={i} cx={20 + row.score * 300}
             cy={row.actual ? 35 : 73}
             r={row.score >= threshold ? 7 : 5}
-            fill={row.actual ? "#a45b35" : "#24634f"}
+            fill={row.actual ? themeColors.sandDark : themeColors.burgundy}
             opacity={row.score >= threshold ? 1 : .4}>
             <title>{`Score: ${row.score}, actual: ${row.actual}`}</title>
           </circle>

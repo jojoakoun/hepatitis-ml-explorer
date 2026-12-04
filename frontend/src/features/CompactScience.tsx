@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 import { TuningComparison } from "../components/TuningComparison";
 /** Compact, interpretable scientific visualizations. */
 
@@ -13,13 +14,13 @@ const measures = [
   {
     key: "f1",
     label: "F1",
-    color: "#24634f",
+    color: themeColors.burgundy,
     meaning: "Balances precision and recall."
   },
   {
     key: "recall",
     label: "Recall",
-    color: "#b86b43",
+    color: themeColors.sandDark,
     meaning: "Share of actual positive cases detected."
   },
   {
@@ -31,13 +32,13 @@ const measures = [
   {
     key: "average_precision",
     label: "Average precision",
-    color: "#759b83",
+    color: themeColors.rosewood,
     meaning: "Summarizes precision-recall ranking performance."
   },
   {
     key: "roc_auc",
     label: "ROC-AUC",
-    color: "#31584b",
+    color: themeColors.shade583143,
     meaning: "Measures how well the model ranks positive cases."
   }
 ] as const;
@@ -94,21 +95,21 @@ export function DatasetFlow({ splits }: {
     {
       label: "Training",
       count: splits.train,
-      color: "#24634f",
+      color: themeColors.burgundy,
       x: 16, width: 360, columns: 16,
       active: 2
     },
     {
       label: "Validation",
       count: splits.validation,
-      color: "#759b83",
+      color: themeColors.rosewood,
       x: 390, width: 170, columns: 8,
       active: 3
     },
     {
       label: "Test",
       count: splits.test,
-      color: "#b86b43",
+      color: themeColors.sandDark,
       x: 574, width: 170, columns: 8,
       active: 5
     }
@@ -190,7 +191,7 @@ export function DatasetFlow({ splits }: {
 
         {step === 0 ? <>
           <rect x="16" y="10" width="728" height="155"
-            rx="12" fill="#e3ebe1" />
+            rx="12" fill={themeColors.shadeebe1e5} />
           <text x="380" y="36" textAnchor="middle">
             {total} original records
           </text>
@@ -200,7 +201,7 @@ export function DatasetFlow({ splits }: {
               width={group.width} height="155" rx="12"
               fill={group.color} fillOpacity=".12"
               stroke={step === group.active
-                ? group.color : "#dfe5dc"}
+                ? group.color : themeColors.shadee5dce0}
               strokeWidth={step === group.active ? 3 : 1}
             />
             <text x={group.x + group.width / 2}
@@ -238,7 +239,7 @@ export function DatasetFlow({ splits }: {
               }}>
               <circle cx="0" cy="0" r="5.5"
                 fill={step === 0
-                  ? "#759b83" : group.color}
+                  ? themeColors.rosewood : group.color}
                 opacity={
                   activeGroup && group !== activeGroup
                     ? .25 : 1
@@ -259,7 +260,7 @@ export function DatasetFlow({ splits }: {
         )}
 
         <rect x="170" y="225" width="420" height="70"
-          rx="12" fill={step >= 2 ? "#183c32" : "#759b83"} />
+          rx="12" fill={step >= 2 ? themeColors.burgundy : themeColors.rosewood} />
 
         <text x="380" y="250"
           textAnchor="middle" fill="white">

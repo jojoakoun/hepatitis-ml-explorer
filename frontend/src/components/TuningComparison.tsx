@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 /** Compare recorded model performance before and after tuning. */
 
 import { useState } from "react";
@@ -25,8 +26,8 @@ const percent = (value: number) =>
   `${(value * 100).toFixed(2)}%`;
 
 const colors = {
-  before: "#A9B5B1",
-  after: "#24634F",
+  before: themeColors.sand,
+  after: themeColors.burgundy,
 };
 
 export function TuningComparison({
@@ -99,7 +100,7 @@ export function TuningComparison({
             display: "grid",
             gap: 10,
             paddingBottom: 18,
-            borderBottom: "1px solid #D8E1D8",
+            borderBottom: "1px solid #e5dcd6",
           }}>
             <div style={{
               display: "flex",
@@ -108,8 +109,8 @@ export function TuningComparison({
             }}>
               <strong>{after.model}</strong>
               <strong style={{
-                color: change > 0 ? "#24634F"
-                  : change < 0 ? "#AD3434" : "#58655E",
+                color: change > 0 ? themeColors.success
+                  : change < 0 ? themeColors.danger : themeColors.muted,
               }}>
                 {change > 0 ? "+" : ""}
                 {change.toFixed(2)} pp
@@ -129,7 +130,7 @@ export function TuningComparison({
                   gap: 12,
                 }}>
                   <div style={{
-                    background: "#EEF0EB",
+                    background: themeColors.ivory,
                     height: 24,
                     borderRadius: 4,
                     overflow: "hidden",

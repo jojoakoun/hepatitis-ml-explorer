@@ -12,7 +12,7 @@
   gap: 36px;
   padding: 36px;
   background: #fff;
-  border: 1px solid #dfe5dc;
+  border: 1px solid var(--theme-shadee5dce0);
   border-radius: 16px;
 }
 
@@ -24,13 +24,13 @@
 }
 
 .research-profile h1 {
-  color: #183c32;
+  color: var(--theme-burgundy);
   font-size: clamp(2rem, 4vw, 3.5rem);
   margin: 10px 0;
 }
 
 .research-profile h3 {
-  color: #24634f;
+  color: var(--theme-burgundy);
 }
 
 .research-linkedin {
@@ -38,7 +38,7 @@
   gap: 10px;
   align-items: center;
   padding: 12px 18px;
-  background: #183c32;
+  background: var(--theme-burgundy);
   color: white;
   text-decoration: none;
   border-radius: 7px;
@@ -46,7 +46,7 @@
 }
 
 .research-linkedin:hover {
-  background: #24634f;
+  background: var(--theme-burgundy);
   color: white;
 }
 
@@ -59,12 +59,12 @@
 
 .research-contributions article {
   padding: 22px;
-  border: 1px solid #dfe5dc;
+  border: 1px solid var(--theme-shadee5dce0);
   border-radius: 10px;
 }
 
 .research-contributions small {
-  color: #a45b35;
+  color: var(--theme-sandDark);
   font-weight: 700;
 }
 
@@ -78,8 +78,8 @@
 .research-technologies span {
   padding: 8px 14px;
   border-radius: 6px;
-  background: #e7eee3;
-  color: #183c32;
+  background: var(--theme-shadeeee3e8);
+  color: var(--theme-burgundy);
 }
 
 .chapter-hero {
@@ -88,7 +88,7 @@
   align-items: center;
   gap: 28px;
   background: white;
-  border: 1px solid #dfe5dc;
+  border: 1px solid var(--theme-shadee5dce0);
   border-radius: 14px;
   padding: 24px 30px;
   margin-bottom: 24px;
@@ -96,7 +96,7 @@
 
 .chapter-hero h1 {
   font-size: clamp(1.8rem, 3vw, 3rem);
-  color: #183c32;
+  color: var(--theme-burgundy);
   line-height: 1.1;
 }
 

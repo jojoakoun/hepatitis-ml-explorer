@@ -1,0 +1,163 @@
+/* Candidate algorithm gallery */
+
+.algorithm-gallery {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.algorithm-introduction {
+  padding: 0;
+}
+
+.algorithm-introduction h2 {
+  color: var(--theme-burgundy, #54283c);
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.2;
+}
+
+.algorithm-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.algorithm-statistics > div {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--theme-ivory, #f7f3ef);
+}
+
+.algorithm-statistics strong {
+  font-size: 28px;
+  color: var(--theme-burgundy, #54283c);
+}
+
+.algorithm-statistics span {
+  font-size: 13px;
+  color: var(--theme-muted, #796b72);
+}
+
+.algorithm-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.algorithm-card {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--theme-border, #e5dcd6);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.algorithm-card:nth-child(n+4) {
+  grid-column: span 3;
+}
+
+.algorithm-illustration {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--theme-ivory, #f7f3ef);
+}
+
+.algorithm-illustration svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 130px;
+}
+
+.algorithm-copy {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+}
+
+.algorithm-copy h3,
+.algorithm-copy p {
+  margin: 0;
+}
+
+.algorithm-copy h3 {
+  color: var(--theme-burgundy, #54283c);
+}
+
+.algorithm-family {
+  color: var(--theme-rosewood, #85546b);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.algorithm-reading {
+  padding: 18px 20px;
+  border-left: 3px solid var(--theme-sand, #b68b59);
+  background: var(--theme-softSand, #eee4d5);
+  border-radius: 6px;
+}
+
+.algorithm-reading p {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 1024px) {
+  .algorithm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .algorithm-card,
+  .algorithm-card:nth-child(n+4) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .algorithm-gallery {
+    gap: 16px;
+  }
+
+  .algorithm-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .algorithm-statistics {
+    gap: 6px;
+  }
+
+  .algorithm-statistics > div {
+    padding: 10px;
+  }
+
+  .algorithm-statistics strong {
+    font-size: 22px;
+  }
+
+  .algorithm-statistics span {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .algorithm-illustration {
+    padding: 12px;
+  }
+
+  .algorithm-illustration svg {
+    height: 108px;
+  }
+
+  .algorithm-copy {
+    padding: 14px;
+  }
+
+  .algorithm-reading {
+    padding: 14px;
+  }
+}

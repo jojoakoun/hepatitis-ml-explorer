@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 import { CandidateChart } from "./CompactScience";
 /** Animate recorded research evidence without changing the model. */
 
@@ -96,7 +97,7 @@ function PlaybackControls({
 }
 
 function MetricBar({
-  label, value, color = "#24634f"
+  label, value, color = themeColors.burgundy
 }: {
   label: string;
   value: number;
@@ -320,8 +321,8 @@ export function ValidationPlayback({
                 <div style={{
                   width: pct(Number(value)),
                   background: index
-                    ? "#b86b43"
-                    : "#759b83"
+                    ? themeColors.sandDark
+                    : themeColors.rosewood
                 }} />
               </div>
             </div>
@@ -354,10 +355,10 @@ export function ValidationPlayback({
               value={selected.F1} />
             <MetricBar label="Validation recall"
               value={selected.Recall}
-              color="#b86b43" />
+              color={themeColors.sandDark} />
             <MetricBar label="Validation review rate"
               value={selected["Flag Rate"]}
-              color="#759b83" />
+              color={themeColors.rosewood} />
           </> : <p>
             The exact selected threshold is not present
             in the exported threshold table.
@@ -400,10 +401,10 @@ export function FinalTestPlayback({
   const test = evidence.test_scorecard;
 
   const groups = [
-    { label: "TN", count: test.TN, color: "#24634f" },
-    { label: "FP", count: test.FP, color: "#b86b43" },
+    { label: "TN", count: test.TN, color: themeColors.burgundy },
+    { label: "FP", count: test.FP, color: themeColors.sandDark },
     { label: "FN", count: test.FN, color: "#b91c1c" },
-    { label: "TP", count: test.TP, color: "#759b83" }
+    { label: "TP", count: test.TP, color: themeColors.rosewood }
   ];
 
   const total = groups.reduce(
@@ -448,9 +449,9 @@ export function FinalTestPlayback({
           <span key={index}
             style={{
               background: player.step === 0
-                ? "#e1e7df"
+                ? themeColors.softRose
                 : player.step === 1
-                  ? "#759b83"
+                  ? themeColors.rosewood
                   : item.color
             }}
             title={player.step >= 2
@@ -523,9 +524,9 @@ export function FinalTestPlayback({
         <div className="experiment-reveal">
           <MetricBar label="Test F1" value={test.F1} />
           <MetricBar label="Test recall"
-            value={test.Recall} color="#b86b43" />
+            value={test.Recall} color={themeColors.sandDark} />
           <MetricBar label="Test precision"
-            value={test.Precision} color="#759b83" />
+            value={test.Precision} color={themeColors.rosewood} />
           <MetricBar label="Test ROC-AUC"
             value={test["ROC-AUC"]} />
 
@@ -644,8 +645,8 @@ export function FitResultPlayback({
               <div style={{
                 width: pct(fitted ? row.score : 0.5),
                 background: row.actual
-                  ? "#b86b43"
-                  : "#24634f"
+                  ? themeColors.sandDark
+                  : themeColors.burgundy
               }} />
             </div>
           </div>
@@ -668,8 +669,8 @@ export function FitResultPlayback({
               <div style={{
                 width: pct(Number(value) / maxLoss),
                 background: index
-                  ? "#24634f"
-                  : "#759b83"
+                  ? themeColors.burgundy
+                  : themeColors.rosewood
               }} />
             </div>
           </div>

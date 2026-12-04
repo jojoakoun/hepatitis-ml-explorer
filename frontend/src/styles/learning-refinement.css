@@ -66,7 +66,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  background: #e3ebe1;
+  background: var(--theme-shadeebe1e5);
   border-radius: 8px;
   color: var(--forest);
   font-weight: 700;
@@ -103,13 +103,13 @@
 
 .reflection-track {
   height: 20px;
-  background: #e7eee3;
+  background: var(--theme-shadeeee3e8);
   border-radius: 5px;
   overflow: hidden;
 }
 
 .reflection-track > div {
-  background: #24634f;
+  background: var(--theme-burgundy);
   height: 100%;
   border-radius: 5px;
 }
@@ -144,7 +144,7 @@
 
 .reflection-conclusion {
   margin-top: 32px;
-  background: #183c32;
+  background: var(--theme-burgundy);
   color: white;
   border-radius: 14px;
   padding: 32px;
@@ -156,7 +156,7 @@
 }
 
 .reflection-conclusion p {
-  color: #d9e7db;
+  color: var(--theme-shadee7d9df);
   max-width: 850px;
 }
 

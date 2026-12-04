@@ -1,3 +1,4 @@
+import { themeColors } from "../styles/theme-colors";
 import { DatasetFlow, metricMeaning } from "../features/CompactScience";
 import { CrossValidationPlayback, ValidationPlayback, FinalTestPlayback } from "../features/ExperimentPlayback";
 import { CalibrationExplorer } from "../components/ScientificVisuals";
@@ -26,8 +27,8 @@ import {
 
 import dataset from "../evidence/dataset-summary.json";
 
-const TEAL = "#24634f";
-const AMBER = "#a45b35";
+const TEAL = themeColors.burgundy;
+const AMBER = themeColors.sandDark;
 const GRAY = "#94A3B8";
 
 const percent = (value: number) =>
