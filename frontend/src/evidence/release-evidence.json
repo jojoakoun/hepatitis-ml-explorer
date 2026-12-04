@@ -1,0 +1,44 @@
+{
+  "source": "AIDA1143_Lab3_Akoun_A_corrected.ipynb",
+  "source_sha256": "3b028bc4a8e72f2cdbad8dcfd7d64c6af6d87f88f156d39dac8ae4c2c7b013ab",
+  "evaluation": {
+    "f1_ci": [
+      0.3333333333333333,
+      0.9333333333333333
+    ],
+    "savings_per_record_ci": [
+      0.22580645161290322,
+      2.5806451612903225
+    ],
+    "largest_test_recall_gap": 0.2,
+    "test_f1_gap": 0.047619,
+    "refit_agreement": 0.967742,
+    "baseline_brier": 0.15655,
+    "model_brier": 0.176979,
+    "break_even_probability": 0.1
+  },
+  "deployment": {
+    "dataset": "Hepatitis",
+    "data_version": "hepatitis_v1_9971f9d1",
+    "model": "Logistic Regression",
+    "model_source": "Train + Validation",
+    "model_sha256": "97a115adcd19ef8c48f85e8b70f3b8d03a264c51b70ba6e00483bccd16016f73",
+    "deployment_decision": "GO WITH CONDITIONS",
+    "conditions": [
+      "Restrict deployment to an educational sandbox; no clinical decisions.",
+      "Treat model probabilities as ranking scores, not validated clinical risk estimates.",
+      "Obtain independent fairness evidence before considering real-world use.",
+      "Obtain independent evaluation of the refitted model before considering real-world use."
+    ],
+    "operating_threshold": 0.5538250039843904,
+    "maximum_parity_difference": 0.0,
+    "golden_records": 31,
+    "demo_rows": 5,
+    "rejected_demo_rows": 2,
+    "api_endpoints": 2,
+    "smoke_test": "PASS",
+    "test_evaluations": 1,
+    "clinical_use_allowed": false,
+    "file_count": 11
+  }
+}

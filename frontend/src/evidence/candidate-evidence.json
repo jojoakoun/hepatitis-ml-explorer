@@ -1,0 +1,109 @@
+{
+  "source": "AIDA1143_Lab3_Akoun_A_corrected.ipynb",
+  "source_sha256": "3b028bc4a8e72f2cdbad8dcfd7d64c6af6d87f88f156d39dac8ae4c2c7b013ab",
+  "protocol": "Five-fold training cross-validation",
+  "default": [
+    {
+      "model": "KNN",
+      "f1": 0.6095,
+      "sd": 0.2087,
+      "recall": 0.5,
+      "precision": 0.8,
+      "average_precision": 0.6872,
+      "roc_auc": 0.8335,
+      "train_cv_gap": 0.0198
+    },
+    {
+      "model": "Logistic Regression",
+      "f1": 0.607,
+      "sd": 0.1864,
+      "recall": 0.55,
+      "precision": 0.7467,
+      "average_precision": 0.7197,
+      "roc_auc": 0.8412,
+      "train_cv_gap": 0.2533
+    },
+    {
+      "model": "Random Forest",
+      "f1": 0.6043,
+      "sd": 0.2102,
+      "recall": 0.55,
+      "precision": 0.7524,
+      "average_precision": 0.7669,
+      "roc_auc": 0.8795,
+      "train_cv_gap": 0.3957
+    },
+    {
+      "model": "Decision Tree",
+      "f1": 0.601,
+      "sd": 0.0702,
+      "recall": 0.65,
+      "precision": 0.6283,
+      "average_precision": 0.4628,
+      "roc_auc": 0.7493,
+      "train_cv_gap": 0.399
+    },
+    {
+      "model": "SVM (RBF)",
+      "f1": 0.5752,
+      "sd": 0.2295,
+      "recall": 0.45,
+      "precision": 0.8667,
+      "average_precision": 0.8029,
+      "roc_auc": 0.8776,
+      "train_cv_gap": 0.2383
+    }
+  ],
+  "tuned": [
+    {
+      "model": "Logistic Regression",
+      "f1": 0.6305,
+      "sd": 0.1635,
+      "recall": 0.7,
+      "precision": 0.6107,
+      "average_precision": 0.6892,
+      "roc_auc": 0.8212,
+      "train_cv_gap": 0.1717
+    },
+    {
+      "model": "KNN",
+      "f1": 0.6095,
+      "sd": 0.2087,
+      "recall": 0.5,
+      "precision": 0.8,
+      "average_precision": 0.6872,
+      "roc_auc": 0.8335,
+      "train_cv_gap": 0.0198
+    },
+    {
+      "model": "Random Forest",
+      "f1": 0.6043,
+      "sd": 0.2102,
+      "recall": 0.55,
+      "precision": 0.7524,
+      "average_precision": 0.7669,
+      "roc_auc": 0.8795,
+      "train_cv_gap": 0.3957
+    },
+    {
+      "model": "Decision Tree",
+      "f1": 0.601,
+      "sd": 0.0702,
+      "recall": 0.65,
+      "precision": 0.6283,
+      "average_precision": 0.4628,
+      "roc_auc": 0.7493,
+      "train_cv_gap": 0.399
+    },
+    {
+      "model": "SVM (RBF)",
+      "f1": 0.5933,
+      "sd": 0.0846,
+      "recall": 0.85,
+      "precision": 0.4667,
+      "average_precision": 0.8039,
+      "roc_auc": 0.9057,
+      "train_cv_gap": 0.0748
+    }
+  ]
+}

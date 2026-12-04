@@ -1,0 +1,324 @@
+/* Animated research evidence using the existing Forest palette. */
+
+.experiment-player {
+  padding: 16px 20px;
+  background: #f6f5f0;
+  border: 1px solid #dfe5dc;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.experiment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.experiment-player input {
+  display: block;
+  width: 100%;
+  accent-color: #24634f;
+}
+
+.experiment-player .caption {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.experiment-folds {
+  display: grid;
+  gap: 8px;
+  margin-block: 24px;
+}
+
+.experiment-fold {
+  display: grid;
+  grid-template-columns: 80px repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  opacity: .5;
+  transition: opacity .25s, border-color .25s;
+}
+
+.experiment-fold.active {
+  border-color: #759b83;
+  background: #f0f4ed;
+  opacity: 1;
+}
+
+.experiment-fold > div {
+  color: #fff;
+  text-align: center;
+  padding: 16px 5px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.fold-fit { background: #24634f; }
+.fold-score { background: #a45b35; }
+
+.experiment-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: .82rem;
+}
+
+.experiment-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.experiment-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.experiment-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+
+.experiment-stat-grid article {
+  background: white;
+  border: 1px solid #dfe5dc;
+  border-radius: 9px;
+  padding: 18px;
+}
+
+.experiment-stat-grid span {
+  display: block;
+  color: #58655e;
+  font-size: .82rem;
+}
+
+.experiment-stat-grid strong {
+  display: block;
+  font-size: 2rem;
+  color: #183c32;
+  margin-top: 8px;
+}
+
+.experiment-reading {
+  border-left: 3px solid #759b83;
+  background: #f0f4ed;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.experiment-reading p {
+  margin: 6px 0 0;
+}
+
+.experiment-candidates,
+.experiment-score-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.experiment-candidates article,
+.experiment-score-grid > div {
+  background: #fff;
+  border: 1px solid #dfe5dc;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.candidate-pending {
+  opacity: .45;
+}
+
+.candidate-revealed {
+  animation: experiment-reveal .45s ease both;
+}
+
+.experiment-bar {
+  margin-block: 18px;
+}
+
+.experiment-bar > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: .85rem;
+  margin-bottom: 8px;
+}
+
+.experiment-track {
+  height: 20px;
+  border-radius: 5px;
+  background: #e7eee3;
+  overflow: hidden;
+}
+
+.experiment-track > div {
+  height: 100%;
+  border-radius: 5px;
+  transition: width .55s ease;
+  transform-origin: left;
+  animation: experiment-grow .65s ease both;
+}
+
+.experiment-step-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 20px;
+}
+
+.experiment-step-strip > div {
+  display: grid;
+  gap: 7px;
+  border: 1px solid #dfe5dc;
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.experiment-step-strip small {
+  font-size: .68rem;
+}
+
+.experiment-step-strip .current {
+  color: white;
+  background: #183c32;
+  border-color: #183c32;
+}
+
+.experiment-step-strip .completed {
+  background: #e3ebe1;
+}
+
+.experiment-reveal {
+  animation: experiment-reveal .4s ease both;
+}
+
+.experiment-result {
+  padding: 24px;
+  margin-block: 20px;
+  border: 1px solid #dfe5dc;
+  border-radius: 12px;
+}
+
+.experiment-result span {
+  display: block;
+  font-size: .78rem;
+  color: #58655e;
+  margin-bottom: 10px;
+}
+
+.experiment-result strong {
+  display: block;
+  color: #183c32;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.experiment-result p {
+  margin-bottom: 0;
+}
+
+.experiment-record-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 7px;
+  margin: 20px 0;
+}
+
+.experiment-record-grid span {
+  aspect-ratio: 1;
+  max-height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  transition: background .45s ease;
+}
+
+.experiment-record-grid span[style*="225, 231, 223"] {
+  color: #183c32;
+}
+
+.experiment-matrix {
+  width: 100%;
+  margin: 20px 0;
+}
+
+.experiment-matrix td {
+  padding: 16px;
+  text-align: center;
+  background: #f6f5f0;
+}
+
+.experiment-matrix td strong {
+  display: block;
+  font-size: 1.8rem;
+  color: #183c32;
+}
+
+.experiment-score-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.experiment-score-grid span,
+.experiment-score-grid strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: .82rem;
+}
+
+@keyframes experiment-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes experiment-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .experiment-step-strip,
+  .experiment-score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .experiment-candidates,
+  .experiment-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experiment-record-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .experiment-fold {
+    grid-template-columns: 52px repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experiment-track > div,
+  .experiment-record-grid span,
+  .experiment-reveal,
+  .candidate-revealed {
+    animation: none;
+    transition: none;
+  }
+}

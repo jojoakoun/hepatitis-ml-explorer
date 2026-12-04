@@ -1,0 +1,121 @@
+/* Focused research section galleries. */
+
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+  margin: 12px 0 20px;
+}
+
+.gallery-heading h2 {
+  margin: 8px 0;
+  color: var(--forest);
+  font-size: 1.8rem;
+}
+
+.gallery-heading p {
+  color: var(--slate);
+  max-width: 650px;
+}
+
+.gallery-heading > span {
+  color: var(--slate);
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.scene-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  gap: 16px;
+  min-height: 175px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--forest);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sage);
+  background: #fdfefa;
+}
+
+.gallery-number {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--slate);
+  font-size: .8rem;
+}
+
+.gallery-card strong {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.gallery-link {
+  margin-top: auto;
+  color: var(--teal);
+  font-size: .8rem;
+}
+
+.gallery-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gallery-toolbar strong {
+  color: var(--forest);
+}
+
+.gallery-deck .scene-scroll[hidden] {
+  display: none !important;
+}
+
+.gallery-deck:fullscreen {
+  overflow: auto;
+  background: var(--canvas);
+  padding: 36px;
+}
+
+.gallery-deck .scene-content {
+  min-width: 0;
+}
+
+@media (max-width: 1200px) {
+  .scene-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .scene-gallery {
+    grid-template-columns: 1fr;
+  }
+  .gallery-card {
+    min-height: 135px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card {
+    transition: none;
+  }
+}

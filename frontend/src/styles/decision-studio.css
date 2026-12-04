@@ -1,0 +1,249 @@
+/* Readable, focused scientific presentation. */
+
+.layout {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.content {
+  display: block;
+  height: auto;
+  max-width: 1600px;
+  padding: 20px clamp(20px, 4vw, 64px);
+  overflow: visible;
+}
+
+.chapter,
+.chapter:not(:has(.scene-deck)),
+.scene-scroll {
+  height: auto;
+  overflow: visible;
+}
+
+.scene-deck {
+  height: auto;
+  min-height: 0;
+}
+
+.scene-navigation {
+  padding: 8px 0 12px;
+}
+
+.scene-scroll {
+  padding: 0;
+  scrollbar-gutter: auto;
+  flex: initial;
+}
+
+.scene-scroll .table-wrap {
+  max-height: none;
+  overflow-x: auto;
+}
+
+.scene-footer {
+  padding: 12px 0;
+}
+
+.scene-expand {
+  color: #24634f;
+  font-weight: 700;
+}
+
+.scene-deck:fullscreen {
+  display: block;
+  background: #f6f5f0;
+  padding: clamp(24px, 5vw, 80px);
+  overflow: auto;
+}
+
+.scene-deck:fullscreen .scene-scroll {
+  overflow: visible;
+}
+
+.decision-panel {
+  background: white;
+  border: 1px solid #e1e4ef;
+  border-radius: 16px;
+  padding: clamp(24px, 3vw, 44px);
+}
+
+.decision-panel h2 {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  margin: 8px 0 20px;
+}
+
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+  align-items: start;
+}
+
+.decision-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.decision-stat,
+.decision-outcome {
+  padding: 22px;
+  border: 1px solid #e1e4ef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.decision-stat span,
+.decision-outcome span {
+  display: block;
+  color: #59647c;
+  margin-bottom: 10px;
+  font-size: .9rem;
+}
+
+.decision-stat strong,
+.decision-outcome strong {
+  display: block;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.decision-control {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  color: #59647c;
+}
+
+.decision-control strong {
+  color: #24634f;
+  font-size: 1.5rem;
+}
+
+.decision-table {
+  width: 100%;
+  margin: 20px 0;
+}
+
+.decision-table th,
+.decision-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e1e4ef;
+}
+
+.decision-pass { color: #166534; }
+.decision-fail { color: #b91c1c; }
+
+.decision-formula {
+  padding: 18px;
+  background: #f6f5f0;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-family: "JetBrains Mono", monospace;
+  color: #183c32;
+  overflow-wrap: anywhere;
+}
+
+.decision-track {
+  height: 24px;
+  background: #edf0f5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.decision-track > div {
+  height: 100%;
+  transition: width .3s ease;
+  border-radius: 6px;
+}
+
+.decision-bar-row {
+  margin: 20px 0;
+}
+
+.decision-bar-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.decision-chart {
+  width: 100%;
+  max-width: 850px;
+  display: block;
+  margin: 22px auto;
+}
+
+.decision-chart text {
+  font: 13px "DM Sans", sans-serif;
+  fill: #59647c;
+}
+
+.decision-conditions li {
+  margin: 14px 0;
+  line-height: 1.65;
+}
+
+.decision-hash {
+  overflow-wrap: anywhere;
+}
+
+.decision-json {
+  background: #183c32;
+  color: white;
+  border-radius: 10px;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+.focus-tabs {
+  margin-top: 24px;
+}
+
+.focus-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #e1e4ef;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+.focus-navigation button[aria-pressed="true"] {
+  background: #24634f;
+  color: white;
+  border-color: #24634f;
+}
+
+.focus-content {
+  animation: scene-in .25s ease both;
+}
+
+.learning-graph {
+  max-width: 900px;
+}
+
+@media (max-width: 760px) {
+  .decision-grid,
+  .decision-three {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-panel {
+    padding: 18px;
+  }
+
+  .decision-table {
+    font-size: .8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-content,
+  .decision-track > div {
+    animation: none;
+    transition: none;
+  }
+}
