@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 
 ROOT="$(pwd)"
 PYTHON="$ROOT/.venv-clean/bin/python"
-SECRET_DIR="$ROOT/../local-checkpoints/render-private"
+SECRET_DIR="$ROOT/../render-private"
 
 TEMP="$(mktemp -d)"
 trap 'rm -rf "$TEMP"' EXIT

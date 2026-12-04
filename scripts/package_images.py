@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "frontend/public/images"
-DESTINATION = ROOT.parent / "local-checkpoints/render-private"
+DESTINATION = Path(__file__).resolve().parents[2] / "render-private"
 
 IMAGES = (
     "hero-overview.jpg",
