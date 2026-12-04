@@ -1,35 +1,22 @@
 import { AlgorithmGallery } from "../components/AlgorithmGallery";
 import { themeColors } from "../styles/theme-colors";
 import { CandidateChart } from "./CompactScience";
-import { SceneDeck, EditorialPhoto } from "../components/PresentationStudio";
 /** Narrative model comparisons and educational monitoring examples. */
-
 import { useState } from "react";
-import type { Evidence } from "../services/api";
 import candidateEvidence from "../evidence/candidate-evidence.json";
 import dataset from "../evidence/dataset-summary.json";
-
-const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
-
-const modelDescriptions: Record<string, string> = {
-  "Logistic Regression":
-    "Learns weighted feature combinations and produces scores.",
-  "Decision Tree":
-    "Learns a hierarchy of decision rules.",
-  "Random Forest":
-    "Combines multiple trees to capture nonlinear patterns.",
-  "SVM (RBF)":
-    "Learns a flexible nonlinear decision boundary.",
-  "KNN":
-    "Predicts outcomes using nearby training observations."
+const pct = (n) => `${(n * 100).toFixed(2)}%`;
+const modelDescriptions = {
+    "Logistic Regression": "Learns weighted feature combinations and produces scores.",
+    "Decision Tree": "Learns a hierarchy of decision rules.",
+    "Random Forest": "Combines multiple trees to capture nonlinear patterns.",
+    "SVM (RBF)": "Learns a flexible nonlinear decision boundary.",
+    "KNN": "Predicts outcomes using nearby training observations."
 };
-
 export function DataSnapshot() {
-  const missingRate = dataset.missing_values /
-    (dataset.records * dataset.features);
-
-  return (
-    <section className="panel">
+    const missingRate = dataset.missing_values /
+        (dataset.records * dataset.features);
+    return (<section className="panel">
       <p className="eyebrow">Understand the data</p>
       <h2>Why is this dataset challenging?</h2>
 
@@ -37,12 +24,12 @@ export function DataSnapshot() {
 
       <div className="research-distribution">
         <div style={{
-          width: pct(dataset.negative / dataset.records)
+            width: pct(dataset.negative / dataset.records)
         }}>
           LIVE · {dataset.negative}
         </div>
         <div style={{
-          width: pct(dataset.positive / dataset.records)
+            width: pct(dataset.positive / dataset.records)
         }}>
           DIE · {dataset.positive}
         </div>
@@ -56,8 +43,7 @@ export function DataSnapshot() {
       <h3>Missing feature values</h3>
 
       <div className="research-track">
-        <div className="research-fill warning-fill"
-          style={{ width: pct(missingRate) }} />
+        <div className="research-fill warning-fill" style={{ width: pct(missingRate) }}/>
       </div>
 
       <p className="learning-formula">
@@ -75,30 +61,17 @@ export function DataSnapshot() {
       <p className="caption">
         Source: aggregate dataset inspection.
       </p>
-    </section>
-  );
+    </section>);
 }
-
-export function BaselineStory({ evidence }: {
-  evidence: Evidence;
-}) {
-  const [metric, setMetric] = useState<
-    "Mean F1" | "Mean Recall"
-  >("Mean F1");
-
-  const rows = evidence.cv_comparison.filter(
-    row => row.Type.toLowerCase() === "no-skill baseline"
-  );
-
-  const explanations: Record<string, string> = {
-    "Majority LIVE": "Predict every observation as LIVE.",
-    "Random stratified":
-      "Generate random predictions using class proportions.",
-    "Always DIE": "Predict every observation as DIE."
-  };
-
-  return (
-    <section className="panel">
+export function BaselineStory({ evidence }) {
+    const [metric, setMetric] = useState("Mean F1");
+    const rows = evidence.cv_comparison.filter(row => row.Type.toLowerCase() === "no-skill baseline");
+    const explanations = {
+        "Majority LIVE": "Predict every observation as LIVE.",
+        "Random stratified": "Generate random predictions using class proportions.",
+        "Always DIE": "Predict every observation as DIE."
+    };
+    return (<section className="panel">
       <p className="eyebrow">01 · Establish a reference</p>
       <h2>What happens without machine learning?</h2>
       <p>
@@ -130,29 +103,24 @@ export function BaselineStory({ evidence }: {
 
       <label className="research-label">
         Compare baseline metric
-        <select value={metric} onChange={event =>
-          setMetric(event.target.value as typeof metric)
-        }>
+        <select value={metric} onChange={event => setMetric(event.target.value)}>
           <option>Mean F1</option>
           <option>Mean Recall</option>
         </select>
       </label>
 
-      {rows.map(row =>
-        <div className="research-bar-row" key={row.Strategy}>
+      {rows.map(row => <div className="research-bar-row" key={row.Strategy}>
           <div className="range-label">
             <strong>{row.Strategy}</strong>
             <strong>{pct(row[metric])}</strong>
           </div>
           <div className="research-track">
-            <div className="research-fill baseline-fill"
-              style={{ width: pct(row[metric]) }} />
+            <div className="research-fill baseline-fill" style={{ width: pct(row[metric]) }}/>
           </div>
           <p className="caption">
             {explanations[row.Strategy] ?? row.Type}
           </p>
-        </div>
-      )}
+        </div>)}
 
       <p>
         Always DIE captures every positive case but flags
@@ -170,36 +138,19 @@ export function BaselineStory({ evidence }: {
         The full-dataset accuracy example is descriptive,
         not a cross-validation result.
       </p>
-    </section>
-  );
+    </section>);
 }
-
-export function CandidateComparison({
-    evidence, section = "all"
-  }: {
-    evidence: Evidence;
-    section?: "all" | "algorithms" | "charts" | "selection";
-  }) {
-  const baseline = Math.max(
-    ...evidence.cv_comparison
-      .filter(row => row.Type.toLowerCase() === "no-skill baseline")
-      .map(row => row["Mean F1"])
-  );
-
-  const tunedByName = new Map(
-    candidateEvidence.tuned.map(row => [row.model, row])
-  );
-
-  return (
-<section className="panel">
-<>
-    {(section === "all" || section === "algorithms") && (
-    <div data-scene="Candidate algorithms">
-<AlgorithmGallery descriptions={modelDescriptions} />
-</div>
-  )}
-{(section === "all" || section === "charts") && (
-    <div data-scene="Comparison charts">
+export function CandidateComparison({ evidence, section = "all" }) {
+    const baseline = Math.max(...evidence.cv_comparison
+        .filter(row => row.Type.toLowerCase() === "no-skill baseline")
+        .map(row => row["Mean F1"]));
+    const tunedByName = new Map(candidateEvidence.tuned.map(row => [row.model, row]));
+    return (<section className="panel">
+    <>
+    {(section === "all" || section === "algorithms") && (<div data-scene="Candidate algorithms">
+        <AlgorithmGallery descriptions={modelDescriptions}/>
+        </div>)}
+        {(section === "all" || section === "charts") && (<div data-scene="Comparison charts">
       <h2>03 · Compare and tune the candidates</h2>
 
       <p>
@@ -210,10 +161,8 @@ export function CandidateComparison({
 
       <CandidateChart />
 
-</div>
-  )}
-{(section === "all" || section === "selection") && (
-    <div data-scene="Selection evidence">
+        </div>)}
+        {(section === "all" || section === "selection") && (<div data-scene="Selection evidence">
       <h3>Why Logistic Regression was selected</h3>
       <p>
         F1 measures the balance between finding positive
@@ -229,16 +178,12 @@ export function CandidateComparison({
         </article>
         <article className="metric">
           <span>Logistic Regression mean CV F1</span>
-          <strong>{
-            tunedByName.get("Logistic Regression")!.f1.toFixed(4)
-          }</strong>
+          <strong>{tunedByName.get("Logistic Regression").f1.toFixed(4)}</strong>
         </article>
         <article className="metric">
           <span>Absolute improvement in F1</span>
-          <strong>{
-            ((tunedByName.get("Logistic Regression")!.f1
-              - baseline) * 100).toFixed(2)
-          } pts</strong>
+          <strong>{((tunedByName.get("Logistic Regression").f1
+                - baseline) * 100).toFixed(2)} pts</strong>
         </article>
       </div>
 
@@ -253,7 +198,7 @@ export function CandidateComparison({
         </p>
       </div>
 
-<details className="evidence-details">
+        <details className="evidence-details">
         <summary>Inspect full tuned model comparison</summary>
         <p>
           F1 balances precision and recall. Higher is better.
@@ -271,8 +216,7 @@ export function CandidateComparison({
               </tr>
             </thead>
             <tbody>
-              {candidateEvidence.tuned.map(row =>
-                <tr key={row.model}>
+              {candidateEvidence.tuned.map(row => <tr key={row.model}>
                   <td>{row.model}</td>
                   <td>{row.f1.toFixed(4)}</td>
                   <td>{row.sd.toFixed(4)}</td>
@@ -281,8 +225,7 @@ export function CandidateComparison({
                   <td>{row.average_precision.toFixed(4)}</td>
                   <td>{row.roc_auc.toFixed(4)}</td>
                   <td>{row.train_cv_gap.toFixed(4)}</td>
-                </tr>
-              )}
+                </tr>)}
             </tbody>
           </table>
         </div>
@@ -298,34 +241,24 @@ export function CandidateComparison({
         Training cross-validation only. Not independent
         test performance. Values retain notebook rounding.
       </p>
-</div>
-  )}
+        </div>)}
   </>
-</section>
-  );
+    </section>);
 }
-
-export function DriftStory({ capacity }: {
-  capacity: number;
-}) {
-  const [mode, setMode] = useState("data");
-  const [shift, setShift] = useState(1.5);
-
-  const dataMode = mode === "data";
-
-  function curve(offset: number) {
-    return Array.from({ length: 121 }, (_, i) => {
-      const x = -5 + i / 12;
-      const y = dataMode
-        ? Math.exp(-((x - offset) ** 2) / 2)
-        : 1 / (1 + Math.exp(-(x - offset)));
-
-      return `${i ? "L" : "M"}${45 + i * 4.25} ${230 - y * 190}`;
-    }).join(" ");
-  }
-
-  return (
-    <section className="panel">
+export function DriftStory({ capacity }) {
+    const [mode, setMode] = useState("data");
+    const [shift, setShift] = useState(1.5);
+    const dataMode = mode === "data";
+    function curve(offset) {
+        return Array.from({ length: 121 }, (_, i) => {
+            const x = -5 + i / 12;
+            const y = dataMode
+                ? Math.exp(-((x - offset) ** 2) / 2)
+                : 1 / (1 + Math.exp(-(x - offset)));
+            return `${i ? "L" : "M"}${45 + i * 4.25} ${230 - y * 190}`;
+        }).join(" ");
+    }
+    return (<section className="panel">
       <p className="eyebrow">Post-deployment monitoring</p>
       <h2>What happens when the world changes?</h2>
       <p>
@@ -340,58 +273,36 @@ export function DriftStory({ capacity }: {
       </p>
 
       <div className="controls">
-        <button aria-pressed={dataMode}
-          onClick={() => setMode("data")}>Data drift</button>
-        <button aria-pressed={!dataMode}
-          onClick={() => setMode("concept")}>Concept drift</button>
+        <button aria-pressed={dataMode} onClick={() => setMode("data")}>Data drift</button>
+        <button aria-pressed={!dataMode} onClick={() => setMode("concept")}>Concept drift</button>
       </div>
 
-      <h3>{
-        dataMode ? "Changes in P(X)" : "Changes in P(Y | X)"
-      }</h3>
+      <h3>{dataMode ? "Changes in P(X)" : "Changes in P(Y | X)"}</h3>
 
-      <p>{
-        dataMode
-          ? "The distribution of incoming features changes."
-          : "The relationship between inputs and outcomes changes."
-      }</p>
+      <p>{dataMode
+            ? "The distribution of incoming features changes."
+            : "The relationship between inputs and outcomes changes."}</p>
 
       <label className="range-label">
         Illustrative shift
         <strong>{shift.toFixed(1)}</strong>
-        <input type="range" min="0" max="3" step=".1"
-          value={shift} onChange={e =>
-            setShift(Number(e.target.value))
-          } />
+        <input type="range" min="0" max="3" step=".1" value={shift} onChange={e => setShift(Number(e.target.value))}/>
       </label>
 
-      <svg className="learning-graph drift-graph"
-        viewBox="0 0 600 280" role="img"
-        aria-label={dataMode
-          ? "Reference and shifted input distributions"
-          : "Reference and changed conditional probabilities"}>
-        {[0, .25, .5, .75, 1].map(tick =>
-          <g key={tick}>
-            <line x1="45" x2="555"
-              y1={230 - tick * 190}
-              y2={230 - tick * 190} stroke="#e2e8f0" />
-            <text x="36" y={234 - tick * 190}
-              fontSize="11" textAnchor="end">
+      <svg className="learning-graph drift-graph" viewBox="0 0 600 280" role="img" aria-label={dataMode
+            ? "Reference and shifted input distributions"
+            : "Reference and changed conditional probabilities"}>
+        {[0, .25, .5, .75, 1].map(tick => <g key={tick}>
+            <line x1="45" x2="555" y1={230 - tick * 190} y2={230 - tick * 190} stroke="#e2e8f0"/>
+            <text x="36" y={234 - tick * 190} fontSize="11" textAnchor="end">
               {tick.toFixed(2)}
             </text>
-          </g>
-        )}
-        <path d="M45 40 V230 H555"
-          fill="none" stroke="#94a3b8" />
-        <path d={curve(0)}
-          stroke={themeColors.burgundy} strokeWidth="3" fill="none" />
-        <path d={curve(shift)}
-          stroke={themeColors.sandDark} strokeWidth="3"
-          strokeDasharray="7 4" fill="none" />
-        <text x="300" y="263" fontSize="13"
-          textAnchor="middle">Input feature X</text>
-        <text x="12" y="135" fontSize="11"
-          textAnchor="middle" transform="rotate(-90 12 135)">
+          </g>)}
+        <path d="M45 40 V230 H555" fill="none" stroke="#94a3b8"/>
+        <path d={curve(0)} stroke={themeColors.burgundy} strokeWidth="3" fill="none"/>
+        <path d={curve(shift)} stroke={themeColors.sandDark} strokeWidth="3" strokeDasharray="7 4" fill="none"/>
+        <text x="300" y="263" fontSize="13" textAnchor="middle">Input feature X</text>
+        <text x="12" y="135" fontSize="11" textAnchor="middle" transform="rotate(-90 12 135)">
           {dataMode ? "Relative density" : "P(Y = 1 | X)"}
         </text>
       </svg>
@@ -450,6 +361,5 @@ export function DriftStory({ capacity }: {
         Monitoring is a proposed educational operating plan,
         not a functioning clinical surveillance service.
       </div>
-    </section>
-  );
+    </section>);
 }

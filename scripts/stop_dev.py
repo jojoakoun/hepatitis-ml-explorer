@@ -38,10 +38,10 @@ def listeners():
     return sorted(processes)
 
 
-def belongs_to_project(pid):
+def stop_target(pid):
     """Verify process identity and working directory."""
     command = run(
-        "ps", "-p", str(pid), "-o", "command="
+        "ps", "-ww", "-p", str(pid), "-o", "command="
     )
 
     cwd = run(
@@ -67,19 +67,52 @@ def belongs_to_project(pid):
 
     print(f"PID {pid}: {command}")
 
-    return owned and recognized
+    if owned and recognized:
+        return pid
+
+    worker_prefix = (
+        f"{ROOT}/.venv-clean/bin/python "
+        "-c from multiprocessing.spawn import spawn_main;"
+    )
+
+    if (
+        owned
+        and command.startswith(worker_prefix)
+        and "--multiprocessing-fork" in command
+    ):
+        parent = run("ps", "-p", str(pid), "-o", "ppid=")
+
+        if parent.isdigit():
+            parent_pid = int(parent)
+            parent_command = run(
+                "ps", "-ww", "-p", parent,
+                "-o", "command="
+            )
+
+            expected = (
+                f"{ROOT}/.venv-clean/bin/python "
+                "-m uvicorn backend.main:app "
+            )
+
+            if parent_command.startswith(expected):
+                print(f"VERIFIED_WORKER: {pid} -> {parent_pid}")
+                return parent_pid
+
+    return None
 
 
 def main():
     """Stop verified listeners and confirm port availability."""
     processes = listeners()
 
-    if any(not belongs_to_project(pid) for pid in processes):
+    targets = {stop_target(pid) for pid in processes}
+
+    if None in targets:
         raise SystemExit(
             "STOP_REFUSED: Unverified process. Inspect before stopping."
         )
 
-    for pid in processes:
+    for pid in sorted(targets):
         try:
             os.kill(pid, signal.SIGTERM)
         except ProcessLookupError:

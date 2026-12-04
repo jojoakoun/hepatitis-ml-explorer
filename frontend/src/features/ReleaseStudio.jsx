@@ -1,79 +1,46 @@
 import { themeColors } from "../styles/theme-colors";
 import { metricMeaning } from "./CompactScience";
 /** Interactive cost analysis and verified release evidence. */
-
-import {
-  Children,
-  isValidElement,
-  useState,
-  type ReactNode
-} from "react";
-
-import type { Evidence } from "../services/api";
+import { Children, isValidElement, useState } from "react";
 import release from "../evidence/release-evidence.json";
-
-const dollars = (value: number) =>
-  new Intl.NumberFormat("en-CA", {
+const dollars = (value) => new Intl.NumberFormat("en-CA", {
     style: "currency",
     currency: "CAD",
     maximumFractionDigits: 0
-  }).format(value);
-
-const pct = (value: number) =>
-  `${(value * 100).toFixed(2)}%`;
-
-export function FocusTabs({ children }: {
-  children: ReactNode;
-}) {
-  const [active, setActive] = useState(0);
-  const items = Children.toArray(children);
-
-  return (
-    <div className="focus-tabs">
+}).format(value);
+const pct = (value) => `${(value * 100).toFixed(2)}%`;
+export function FocusTabs({ children }) {
+    const [active, setActive] = useState(0);
+    const items = Children.toArray(children);
+    return (<div className="focus-tabs">
       <div className="focus-navigation">
         {items.map((item, index) => {
-          const label = isValidElement<{
-            "data-scene"?: string;
-          }>(item)
-            ? item.props["data-scene"]
-            : undefined;
-
-          return (
-            <button key={index}
-              aria-pressed={active === index}
-              onClick={() => setActive(index)}>
+            const label = isValidElement(item)
+                ? item.props["data-scene"]
+                : undefined;
+            return (<button key={index} aria-pressed={active === index} onClick={() => setActive(index)}>
               {label ?? `View ${index + 1}`}
-            </button>
-          );
+            </button>);
         })}
       </div>
 
       <div className="focus-content">
         {items[active]}
       </div>
-    </div>
-  );
+    </div>);
 }
-
-function Stat({ label, value }: {
-  label: string;
-  value: string | number;
-}) {
-  return (
-    <div className="decision-stat">
+function Stat({ label, value }) {
+    return (<div className="decision-stat">
       <span>{label}</span>
       <strong>{value}</strong>
       {metricMeaning(label) &&
-        <p className="metric-meaning">
+            <p className="metric-meaning">
           {metricMeaning(label)}
         </p>}
-    </div>
-  );
+    </div>);
 }
-
 export function CostAssumptions() {
-  return (
-    <section className="decision-panel">
+    return (<section className="decision-panel">
       <p className="eyebrow">Phase 01 · Cost assumptions</p>
       <h2>Why do classification errors matter?</h2>
       <p>
@@ -82,8 +49,8 @@ export function CostAssumptions() {
       </p>
 
       <div className="decision-grid">
-        <Stat label="Review one record" value="$100" />
-        <Stat label="Miss one positive case" value="$1,000" />
+        <Stat label="Review one record" value="$100"/>
+        <Stat label="Miss one positive case" value="$1,000"/>
       </div>
 
       <div className="responsive-table"><table className="decision-table">
@@ -142,37 +109,24 @@ export function CostAssumptions() {
         equals $100 in this illustration. These are not
         measured medical or financial costs.
       </p>
-    </section>
-  );
+    </section>);
 }
-
-export function CostStudio({ evidence }: {
-  evidence: Evidence;
-}) {
-  const [review, setReview] = useState(100);
-  const [missed, setMissed] = useState(1000);
-
-  const test = evidence.test_scorecard;
-
-  const tp = test.TP;
-  const fp = test.FP;
-  const fn = test.FN;
-  const tn = test.TN;
-
-  const count = tp + fp + fn + tn;
-  const flagged = tp + fp;
-
-  const withoutModel = (tp + fn) * missed;
-  const withModel = flagged * review + fn * missed;
-  const reviewAll = count * review;
-  const savings = withoutModel - withModel;
-
-  const maximum = Math.max(
-    1, withoutModel, withModel, reviewAll
-  );
-
-  return (
-    <section className="decision-panel">
+export function CostStudio({ evidence }) {
+    const [review, setReview] = useState(100);
+    const [missed, setMissed] = useState(1000);
+    const test = evidence.test_scorecard;
+    const tp = test.TP;
+    const fp = test.FP;
+    const fn = test.FN;
+    const tn = test.TN;
+    const count = tp + fp + fn + tn;
+    const flagged = tp + fp;
+    const withoutModel = (tp + fn) * missed;
+    const withModel = flagged * review + fn * missed;
+    const reviewAll = count * review;
+    const savings = withoutModel - withModel;
+    const maximum = Math.max(1, withoutModel, withModel, reviewAll);
+    return (<section className="decision-panel">
       <p className="eyebrow">Phase 04 · Business value</p>
       <h2>Does the model reduce the cost?</h2>
 
@@ -181,37 +135,31 @@ export function CostStudio({ evidence }: {
           <label className="decision-control">
             Cost of one review
             <strong>{dollars(review)}</strong>
-            <input type="range" min="25" max="500" step="25"
-              value={review}
-              onChange={e => setReview(Number(e.target.value))}
-            />
+            <input type="range" min="25" max="500" step="25" value={review} onChange={e => setReview(Number(e.target.value))}/>
           </label>
 
           <label className="decision-control">
             Cost of one missed positive
             <strong>{dollars(missed)}</strong>
-            <input type="range" min="100" max="3000" step="100"
-              value={missed}
-              onChange={e => setMissed(Number(e.target.value))}
-            />
+            <input type="range" min="100" max="3000" step="100" value={missed} onChange={e => setMissed(Number(e.target.value))}/>
           </label>
 
           <button onClick={() => {
             setReview(100);
             setMissed(1000);
-          }}>Reset cost assumptions</button>
+        }}>Reset cost assumptions</button>
         </div>
 
         <div>
-          <Stat label="Estimated savings" value={dollars(savings)} />
+          <Stat label="Estimated savings" value={dollars(savings)}/>
           <div className="decision-formula">
             {dollars(withoutModel)} - {dollars(withModel)}
             {" = "}{dollars(savings)}
           </div>
           <p>
             {savings > 0
-              ? "The model reduces the assumed cost."
-              : savings === 0
+            ? "The model reduces the assumed cost."
+            : savings === 0
                 ? "Both strategies have the same assumed cost."
                 : "The model costs more under these assumptions."}
           </p>
@@ -222,43 +170,41 @@ export function CostStudio({ evidence }: {
         <div data-scene="Compare costs">
           {[
             {
-              name: "Review nothing",
-              value: withoutModel,
-              color: "#94a3b8",
-              rate: 0
+                name: "Review nothing",
+                value: withoutModel,
+                color: "#94a3b8",
+                rate: 0
             },
             {
-              name: "Use the model",
-              value: withModel,
-              color: themeColors.burgundy,
-              rate: flagged / count
+                name: "Use the model",
+                value: withModel,
+                color: themeColors.burgundy,
+                rate: flagged / count
             },
             {
-              name: "Review everything",
-              value: reviewAll,
-              color: themeColors.sandDark,
-              rate: 1
+                name: "Review everything",
+                value: reviewAll,
+                color: themeColors.sandDark,
+                rate: 1
             }
-          ].map(row =>
-            <div className="decision-bar-row" key={row.name}>
+        ].map(row => <div className="decision-bar-row" key={row.name}>
               <div>
                 <strong>{row.name}</strong>
                 <strong>{dollars(row.value)}</strong>
               </div>
               <div className="decision-track">
                 <div style={{
-                  width: pct(row.value / maximum),
-                  background: row.color
-                }} />
+                width: pct(row.value / maximum),
+                background: row.color
+            }}/>
               </div>
               <p className="caption">
                 Review rate: {pct(row.rate)}.
                 {" "}{row.rate <= evidence.maximum_flag_rate
-                  ? "Within capacity."
-                  : "Exceeds capacity."}
+                ? "Within capacity."
+                : "Exceeds capacity."}
               </p>
-            </div>
-          )}
+            </div>)}
         </div>
 
         <div data-scene="Calculate the cost">
@@ -269,17 +215,15 @@ export function CostStudio({ evidence }: {
             </thead>
             <tbody>
               {[
-                ["True negative", tn, 0],
-                ["False positive", fp, review],
-                ["False negative", fn, missed],
-                ["True positive", tp, review]
-              ].map(([name, records, cost]) =>
-                <tr key={name}>
+            ["True negative", tn, 0],
+            ["False positive", fp, review],
+            ["False negative", fn, missed],
+            ["True positive", tp, review]
+        ].map(([name, records, cost]) => <tr key={name}>
                   <td>{name}</td><td>{records}</td>
                   <td>{dollars(Number(cost))}</td>
                   <td>{dollars(Number(records) * Number(cost))}</td>
-                </tr>
-              )}
+                </tr>)}
             </tbody>
           </table></div>
 
@@ -295,62 +239,48 @@ export function CostStudio({ evidence }: {
         Actual test counts; adjustable fictional costs in CAD.
         The official notebook results remain unchanged.
       </p>
-    </section>
-  );
+    </section>);
 }
-
-export function ReleaseGate({ evidence }: {
-  evidence: Evidence;
-}) {
-  const [auc, setAuc] = useState(80);
-  const [recall, setRecall] = useState(75);
-  const [capacity, setCapacity] = useState(
-    evidence.maximum_flag_rate * 100
-  );
-  const [minimumSavings, setMinimumSavings] = useState(0);
-
-  const test = evidence.test_scorecard;
-
-  const criteria = [
-    {
-      name: "ROC-AUC",
-      value: test["ROC-AUC"].toFixed(4),
-      target: `At least ${(auc / 100).toFixed(2)}`,
-      passed: test["ROC-AUC"] >= auc / 100
-    },
-    {
-      name: "Recall",
-      value: pct(test.Recall),
-      target: `At least ${recall}%`,
-      passed: test.Recall >= recall / 100
-    },
-    {
-      name: "Review rate",
-      value: pct(test["Flag Rate"]),
-      target: `At most ${capacity}%`,
-      passed: test["Flag Rate"] <= capacity / 100
-    },
-    {
-      name: "Illustrative savings",
-      value: dollars(test.Savings * 100),
-      target: `More than ${dollars(minimumSavings)}`,
-      passed: test.Savings * 100 > minimumSavings
-    }
-  ];
-
-  const passed = criteria.filter(row => row.passed).length;
-
-  return (
-    <section className="decision-panel">
+export function ReleaseGate({ evidence }) {
+    const [auc, setAuc] = useState(80);
+    const [recall, setRecall] = useState(75);
+    const [capacity, setCapacity] = useState(evidence.maximum_flag_rate * 100);
+    const [minimumSavings, setMinimumSavings] = useState(0);
+    const test = evidence.test_scorecard;
+    const criteria = [
+        {
+            name: "ROC-AUC",
+            value: test["ROC-AUC"].toFixed(4),
+            target: `At least ${(auc / 100).toFixed(2)}`,
+            passed: test["ROC-AUC"] >= auc / 100
+        },
+        {
+            name: "Recall",
+            value: pct(test.Recall),
+            target: `At least ${recall}%`,
+            passed: test.Recall >= recall / 100
+        },
+        {
+            name: "Review rate",
+            value: pct(test["Flag Rate"]),
+            target: `At most ${capacity}%`,
+            passed: test["Flag Rate"] <= capacity / 100
+        },
+        {
+            name: "Illustrative savings",
+            value: dollars(test.Savings * 100),
+            target: `More than ${dollars(minimumSavings)}`,
+            passed: test.Savings * 100 > minimumSavings
+        }
+    ];
+    const passed = criteria.filter(row => row.passed).length;
+    return (<section className="decision-panel">
       <p className="eyebrow">Step 51 · Release decision</p>
       <h2>Can we release this model?</h2>
 
       <div className="decision-grid">
         <div>
-          <Stat
-            label="Official notebook decision"
-            value={evidence.deployment_decision}
-          />
+          <Stat label="Official notebook decision" value={evidence.deployment_decision}/>
           <p>
             Educational use only.
             The original decision remains fixed.
@@ -362,7 +292,7 @@ export function ReleaseGate({ evidence }: {
           <strong className={passed === 4
             ? "decision-pass" : "decision-fail"}>
             {passed === 4
-              ? "GO WITH CONDITIONS" : "NO-GO"}
+            ? "GO WITH CONDITIONS" : "NO-GO"}
           </strong>
           <p>{passed} of 4 criteria passed.</p>
         </div>
@@ -376,63 +306,53 @@ export function ReleaseGate({ evidence }: {
                 <th>Observed</th><th>Result</th></tr>
             </thead>
             <tbody>
-              {criteria.map(row =>
-                <tr key={row.name}>
+              {criteria.map(row => <tr key={row.name}>
                   <td>{row.name}</td>
                   <td>{row.target}</td>
                   <td>{row.value}</td>
                   <td className={row.passed
-                    ? "decision-pass" : "decision-fail"}>
+                ? "decision-pass" : "decision-fail"}>
                     {row.passed ? "PASS" : "FAIL"}
                   </td>
-                </tr>
-              )}
+                </tr>)}
             </tbody>
           </table></div>
 
           <p>
             {passed === 4
-              ? "All scenario requirements are satisfied."
-              : "At least one scenario requirement failed."}
+            ? "All scenario requirements are satisfied."
+            : "At least one scenario requirement failed."}
           </p>
         </div>
 
         <div data-scene="Change the requirements">
           <div className="decision-grid">
             {[
-              {
+            {
                 label: "Minimum ROC-AUC (%)",
                 value: auc, change: setAuc,
                 min: 50, max: 100, step: 1
-              },
-              {
+            },
+            {
                 label: "Minimum recall (%)",
                 value: recall, change: setRecall,
                 min: 0, max: 100, step: 1
-              },
-              {
+            },
+            {
                 label: "Maximum review rate (%)",
                 value: capacity, change: setCapacity,
                 min: 5, max: 100, step: 1
-              },
-              {
+            },
+            {
                 label: "Minimum savings (CAD)",
                 value: minimumSavings, change: setMinimumSavings,
                 min: 0, max: 6000, step: 100
-              }
-            ].map(control =>
-              <label className="decision-control" key={control.label}>
+            }
+        ].map(control => <label className="decision-control" key={control.label}>
                 {control.label}
                 <strong>{control.value}</strong>
-                <input type="range"
-                  min={control.min} max={control.max}
-                  step={control.step} value={control.value}
-                  onChange={e =>
-                    control.change(Number(e.target.value))
-                  }
-                />
-              </label>
-            )}
+                <input type="range" min={control.min} max={control.max} step={control.step} value={control.value} onChange={e => control.change(Number(e.target.value))}/>
+              </label>)}
           </div>
 
           <button onClick={() => {
@@ -440,14 +360,12 @@ export function ReleaseGate({ evidence }: {
             setRecall(75);
             setCapacity(evidence.maximum_flag_rate * 100);
             setMinimumSavings(0);
-          }}>Restore original requirements</button>
+        }}>Restore original requirements</button>
         </div>
 
         <div data-scene="Release conditions">
           <ol className="decision-conditions">
-            {evidence.conditions.map(condition =>
-              <li key={condition}>{condition}</li>
-            )}
+            {evidence.conditions.map(condition => <li key={condition}>{condition}</li>)}
           </ol>
         </div>
       </FocusTabs>
@@ -457,54 +375,34 @@ export function ReleaseGate({ evidence }: {
         Savings use the original cost ratio at $100 per unit.
         Changing requirements does not authorize a new release.
       </p>
-    </section>
-  );
+    </section>);
 }
-
-export function EvaluationCard({ evidence }: {
-  evidence: Evidence;
-}) {
-  const test = evidence.test_scorecard;
-  const data = release.evaluation;
-
-  const [low, high] = data.f1_ci;
-
-  return (
-    <section className="decision-panel">
+export function EvaluationCard({ evidence }) {
+    const test = evidence.test_scorecard;
+    const data = release.evaluation;
+    const [low, high] = data.f1_ci;
+    return (<section className="decision-panel">
       <p className="eyebrow">Step 52 · Final Evaluation Card</p>
       <h2>What did the evaluation establish?</h2>
 
       <div className="decision-grid decision-three">
-        <Stat label="Test F1" value={test.F1.toFixed(4)} />
-        <Stat label="Test recall" value={pct(test.Recall)} />
-        <Stat label="Test ROC-AUC"
-          value={test["ROC-AUC"].toFixed(4)} />
+        <Stat label="Test F1" value={test.F1.toFixed(4)}/>
+        <Stat label="Test recall" value={pct(test.Recall)}/>
+        <Stat label="Test ROC-AUC" value={test["ROC-AUC"].toFixed(4)}/>
       </div>
 
       <FocusTabs>
         <div data-scene="Uncertainty">
           <h3>95% confidence interval for test F1</h3>
 
-          <svg className="decision-chart"
-            viewBox="0 0 600 125" role="img"
-            aria-label={`F1 confidence interval ${low} to ${high}`}>
-            <line x1="40" x2="560" y1="52" y2="52"
-              stroke="#e2e8f0" strokeWidth="8" />
-            <line x1={40 + low * 520} x2={40 + high * 520}
-              y1="52" y2="52" stroke={themeColors.rosewood}
-              strokeWidth="10" strokeLinecap="round" />
-            <circle cx={40 + test.F1 * 520} cy="52" r="9"
-              fill={themeColors.burgundy} stroke="white" strokeWidth="2" />
-            <text x={40 + low * 520} y="30"
-              textAnchor="middle">{low.toFixed(4)}</text>
-            <text x={40 + high * 520} y="30"
-              textAnchor="middle">{high.toFixed(4)}</text>
-            <text x={40 + test.F1 * 520} y="82"
-              textAnchor="middle">{test.F1.toFixed(4)}</text>
-            {[0, .25, .5, .75, 1].map(tick =>
-              <text key={tick} x={40 + tick * 520} y="113"
-                textAnchor="middle">{tick.toFixed(2)}</text>
-            )}
+          <svg className="decision-chart" viewBox="0 0 600 125" role="img" aria-label={`F1 confidence interval ${low} to ${high}`}>
+            <line x1="40" x2="560" y1="52" y2="52" stroke="#e2e8f0" strokeWidth="8"/>
+            <line x1={40 + low * 520} x2={40 + high * 520} y1="52" y2="52" stroke={themeColors.rosewood} strokeWidth="10" strokeLinecap="round"/>
+            <circle cx={40 + test.F1 * 520} cy="52" r="9" fill={themeColors.burgundy} stroke="white" strokeWidth="2"/>
+            <text x={40 + low * 520} y="30" textAnchor="middle">{low.toFixed(4)}</text>
+            <text x={40 + high * 520} y="30" textAnchor="middle">{high.toFixed(4)}</text>
+            <text x={40 + test.F1 * 520} y="82" textAnchor="middle">{test.F1.toFixed(4)}</text>
+            {[0, .25, .5, .75, 1].map(tick => <text key={tick} x={40 + tick * 520} y="113" textAnchor="middle">{tick.toFixed(2)}</text>)}
           </svg>
 
           <p>
@@ -512,21 +410,16 @@ export function EvaluationCard({ evidence }: {
             limits confidence in the measured performance.
           </p>
 
-          <Stat label="95% savings interval per record (CAD example)"
-            value={data.savings_per_record_ci
-              .map(n => dollars(n * 100)).join(" to ")} />
+          <Stat label="95% savings interval per record (CAD example)" value={data.savings_per_record_ci
+            .map(n => dollars(n * 100)).join(" to ")}/>
         </div>
 
         <div data-scene="Limitations">
           <div className="decision-grid">
-            <Stat label="Largest comparable test recall gap"
-              value={pct(data.largest_test_recall_gap)} />
-            <Stat label="Test F1 minus validation F1"
-              value={data.test_f1_gap.toFixed(4)} />
-            <Stat label="Baseline validation Brier loss"
-              value={data.baseline_brier.toFixed(5)} />
-            <Stat label="Model validation Brier loss"
-              value={data.model_brier.toFixed(5)} />
+            <Stat label="Largest comparable test recall gap" value={pct(data.largest_test_recall_gap)}/>
+            <Stat label="Test F1 minus validation F1" value={data.test_f1_gap.toFixed(4)}/>
+            <Stat label="Baseline validation Brier loss" value={data.baseline_brier.toFixed(5)}/>
+            <Stat label="Model validation Brier loss" value={data.model_brier.toFixed(5)}/>
           </div>
 
           <p>
@@ -538,14 +431,11 @@ export function EvaluationCard({ evidence }: {
 
         <div data-scene="Evaluated vs deployed model">
           <div className="decision-grid">
-            <Stat label="Independently evaluated model"
-              value={evidence.test_model_source} />
-            <Stat label="Saved deployment model"
-              value={evidence.deployment_model_source} />
+            <Stat label="Independently evaluated model" value={evidence.test_model_source}/>
+            <Stat label="Saved deployment model" value={evidence.deployment_model_source}/>
           </div>
 
-          <Stat label="Refit decision agreement"
-            value={pct(data.refit_agreement)} />
+          <Stat label="Refit decision agreement" value={pct(data.refit_agreement)}/>
 
           <p>
             Agreement measures decision stability after refit.
@@ -558,36 +448,27 @@ export function EvaluationCard({ evidence }: {
       <p className="caption">
         Source: recorded notebook evaluation card, Step 52.
       </p>
-    </section>
-  );
+    </section>);
 }
-
 export function DeploymentCard() {
-  const card = release.deployment;
-
-  return (
-    <section className="decision-panel">
+    const card = release.deployment;
+    return (<section className="decision-panel">
       <p className="eyebrow">Step 58 · Deployment Card</p>
       <h2>Is the saved package reproducible?</h2>
 
       <div className="decision-grid decision-three">
-        <Stat label="Reference records" value={card.golden_records} />
-        <Stat label="Maximum score difference"
-          value={card.maximum_parity_difference} />
-        <Stat label="Smoke test" value={card.smoke_test} />
+        <Stat label="Reference records" value={card.golden_records}/>
+        <Stat label="Maximum score difference" value={card.maximum_parity_difference}/>
+        <Stat label="Smoke test" value={card.smoke_test}/>
       </div>
 
       <FocusTabs>
         <div data-scene="Verification">
           <div className="decision-grid">
-            <Stat label="Original package files"
-              value={card.file_count} />
-            <Stat label="Final test evaluations"
-              value={card.test_evaluations} />
-            <Stat label="Original demonstration rows"
-              value={card.demo_rows} />
-            <Stat label="Rejected demonstration rows"
-              value={card.rejected_demo_rows} />
+            <Stat label="Original package files" value={card.file_count}/>
+            <Stat label="Final test evaluations" value={card.test_evaluations}/>
+            <Stat label="Original demonstration rows" value={card.demo_rows}/>
+            <Stat label="Rejected demonstration rows" value={card.rejected_demo_rows}/>
           </div>
           <p>
             Score agreement confirms consistent serving.
@@ -624,6 +505,5 @@ export function DeploymentCard() {
         Original notebook package, not a current production
         monitoring report. Clinical use is not authorized.
       </p>
-    </section>
-  );
+    </section>);
 }

@@ -176,7 +176,7 @@ flowchart LR
 | Data processing | Python, Pandas, NumPy |
 | Machine learning | Scikit-learn |
 | Model serving | FastAPI, Uvicorn, Joblib |
-| Frontend | React, TypeScript, Vite |
+| Frontend | React, JavaScript, Vite |
 | Visualization | Recharts, SVG |
 | Verification | Python unittest |
 | Development | Git, Makefile |

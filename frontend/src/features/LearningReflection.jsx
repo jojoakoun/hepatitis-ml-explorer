@@ -1,62 +1,50 @@
 import { themeColors } from "../styles/theme-colors";
 /** Personal reflection on the completed research project. */
-
 import release from "../evidence/release-evidence.json";
-
 const learning = [
-  {
-    title: "Problem Formulation",
-    description:
-      "I learned to translate a business problem into " +
-      "measurable objectives, constraints and success criteria."
-  },
-  {
-    title: "Data Preparation",
-    description:
-      "I learned how missing values, outliers, encoding " +
-      "and scaling affect model performance."
-  },
-  {
-    title: "Model Development",
-    description:
-      "I learned to compare algorithms against baselines " +
-      "and select a model using cross-validation."
-  },
-  {
-    title: "Model Evaluation",
-    description:
-      "I learned to interpret F1, recall, precision " +
-      "and ROC-AUC on unseen data."
-  },
-  {
-    title: "Probability Calibration",
-    description:
-      "I learned that good classification performance " +
-      "does not necessarily mean reliable probabilities."
-  },
-  {
-    title: "Decision-Making",
-    description:
-      "I learned to connect model performance with " +
-      "review capacity, error costs and release requirements."
-  },
-  {
-    title: "Model Implementation",
-    description:
-      "I learned to connect a trained Python model " +
-      "to a React application through FastAPI."
-  },
-  {
-    title: "Technical Communication",
-    description:
-      "I learned to explain technical results through " +
-      "clear language, visual evidence and interactive experiments."
-  }
+    {
+        title: "Problem Formulation",
+        description: "I learned to translate a business problem into " +
+            "measurable objectives, constraints and success criteria."
+    },
+    {
+        title: "Data Preparation",
+        description: "I learned how missing values, outliers, encoding " +
+            "and scaling affect model performance."
+    },
+    {
+        title: "Model Development",
+        description: "I learned to compare algorithms against baselines " +
+            "and select a model using cross-validation."
+    },
+    {
+        title: "Model Evaluation",
+        description: "I learned to interpret F1, recall, precision " +
+            "and ROC-AUC on unseen data."
+    },
+    {
+        title: "Probability Calibration",
+        description: "I learned that good classification performance " +
+            "does not necessarily mean reliable probabilities."
+    },
+    {
+        title: "Decision-Making",
+        description: "I learned to connect model performance with " +
+            "review capacity, error costs and release requirements."
+    },
+    {
+        title: "Model Implementation",
+        description: "I learned to connect a trained Python model " +
+            "to a React application through FastAPI."
+    },
+    {
+        title: "Technical Communication",
+        description: "I learned to explain technical results through " +
+            "clear language, visual evidence and interactive experiments."
+    }
 ];
-
 export default function LearningReflection() {
-  return (
-    <section className="learning-reflection">
+    return (<section className="learning-reflection">
       <header className="reflection-header">
         <p className="eyebrow">Personal reflection</p>
         <h2>My Learning Journey</h2>
@@ -69,15 +57,13 @@ export default function LearningReflection() {
       </header>
 
       <div className="reflection-grid">
-        {learning.map((item, index) =>
-          <article key={item.title}>
+        {learning.map((item, index) => <article key={item.title}>
             <span className="reflection-number">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-          </article>
-        )}
+          </article>)}
       </div>
 
       <section className="reflection-lessons">
@@ -97,9 +83,9 @@ export default function LearningReflection() {
             </div>
             <div className="reflection-track">
               <div style={{
-                width: "35.42%",
-                background: themeColors.sandDark
-              }} />
+            width: "35.42%",
+            background: themeColors.sandDark
+        }}/>
             </div>
           </div>
 
@@ -109,7 +95,7 @@ export default function LearningReflection() {
               <strong>63.05%</strong>
             </div>
             <div className="reflection-track">
-              <div style={{ width: "63.05%" }} />
+              <div style={{ width: "63.05%" }}/>
             </div>
           </div>
 
@@ -178,6 +164,5 @@ export default function LearningReflection() {
           independent evaluation and transparent decisions.
         </p>
       </section>
-    </section>
-  );
+    </section>);
 }
