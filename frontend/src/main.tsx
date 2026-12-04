@@ -34,3 +34,5 @@ import "./styles/research-final.css";
 import "./styles/learning-refinement.css";
 
 import "./styles/compact-science.css";
+import "./styles/navigation-polish.css";
+import "./styles/responsive.css";

@@ -85,7 +85,7 @@ export function CostAssumptions() {
         <Stat label="Miss one positive case" value="$1,000" />
       </div>
 
-      <table className="decision-table">
+      <div className="responsive-table"><table className="decision-table">
         <thead>
           <tr><th>Actual outcome</th><th>Not flagged</th>
             <th>Flagged</th></tr>
@@ -95,7 +95,7 @@ export function CostAssumptions() {
           <tr><th>DIE</th><td>FN · $1,000</td>
             <td>TP · $100</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <details className="evidence-details">
         <summary>
@@ -261,7 +261,7 @@ export function CostStudio({ evidence }: {
         </div>
 
         <div data-scene="Calculate the cost">
-          <table className="decision-table">
+          <div className="responsive-table"><table className="decision-table">
             <thead>
               <tr><th>Outcome</th><th>Count</th>
                 <th>Unit cost</th><th>Total cost</th></tr>
@@ -280,7 +280,7 @@ export function CostStudio({ evidence }: {
                 </tr>
               )}
             </tbody>
-          </table>
+          </table></div>
 
           <div className="decision-formula">
             ({tp} + {fp}) × {dollars(review)}
@@ -369,7 +369,7 @@ export function ReleaseGate({ evidence }: {
 
       <FocusTabs>
         <div data-scene="Release criteria">
-          <table className="decision-table">
+          <div className="responsive-table"><table className="decision-table">
             <thead>
               <tr><th>Criterion</th><th>Target</th>
                 <th>Observed</th><th>Result</th></tr>
@@ -387,7 +387,7 @@ export function ReleaseGate({ evidence }: {
                 </tr>
               )}
             </tbody>
-          </table>
+          </table></div>
 
           <p>
             {passed === 4
@@ -595,7 +595,7 @@ export function DeploymentCard() {
         </div>
 
         <div data-scene="Model identity">
-          <table className="decision-table">
+          <div className="responsive-table"><table className="decision-table">
             <tbody>
               <tr><th>Dataset</th><td>{card.dataset}</td></tr>
               <tr><th>Model</th><td>{card.model}</td></tr>
@@ -606,7 +606,7 @@ export function DeploymentCard() {
               <tr><th>Data version</th>
                 <td>{card.data_version}</td></tr>
             </tbody>
-          </table>
+          </table></div>
 
           <p className="caption">Saved model SHA-256</p>
           <code className="decision-hash">{card.model_sha256}</code>

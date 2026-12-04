@@ -143,7 +143,7 @@ function DataStory({ evidence }: {
             Prepared input
           </button>
         </div>
-        <table>
+        <div className="responsive-table"><table>
           <thead>
             <tr>
               <th>age</th><th>bilirubin</th>
@@ -157,14 +157,15 @@ function DataStory({ evidence }: {
               <td>3.8</td><td>"1"</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <p className="caption">
           Synthetic example. Missing values are handled
           by the fitted preprocessing pipeline.
         </p>
       </section>
 
-      <section className="panel">
+      <div data-scene="Training, validation and test sets">
+<section className="panel">
         <Explanation title="Why split the dataset?">
           <p><strong>Training:</strong> fit the model
             and its preprocessing steps.</p>
@@ -180,6 +181,7 @@ function DataStory({ evidence }: {
 
         <DatasetFlow splits={splits} />
       </section>
+</div>
     </SceneDeck>
   );
 }
@@ -198,7 +200,15 @@ function Experiment({ evidence }: {
       <div data-scene="Replay cross-validation">
           <CrossValidationPlayback />
         </div>
-        <div data-scene="Candidate model comparison"><CandidateComparison evidence={evidence} /></div>
+        <div data-scene="Candidate algorithms">
+        <CandidateComparison evidence={evidence} section="algorithms" />
+      </div>
+      <div data-scene="Comparison charts">
+        <CandidateComparison evidence={evidence} section="charts" />
+      </div>
+      <div data-scene="Selection evidence">
+        <CandidateComparison evidence={evidence} section="selection" />
+      </div>
       <div data-scene="Additional comparison evidence">
         <details className="evidence-details">
           <summary>Inspect supplementary F1 and recall chart</summary>

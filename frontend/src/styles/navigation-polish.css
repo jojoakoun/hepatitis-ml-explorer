@@ -1,0 +1,287 @@
+/* Shared navigation cards */
+
+.scene-gallery,
+.overview-workflow {
+  gap: 18px;
+}
+
+.gallery-card,
+.overview-workflow > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+  min-height: 188px;
+  padding: 24px;
+  gap: 14px;
+  border-radius: 12px;
+}
+
+.gallery-card > strong,
+.overview-workflow > button > strong {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* Shared section numbers */
+
+.gallery-card .gallery-number {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.overview-workflow > button > small {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 9px;
+  background: #e4ece0;
+  color: #173a30;
+}
+
+.gallery-link,
+.overview-workflow > button > span {
+  margin-top: auto;
+  font-size: 14px;
+}
+
+/* Collapsed sidebar tooltips */
+
+.workspace-sidebar:has([data-tooltip]) {
+  overflow: visible;
+  z-index: 100;
+}
+
+.workspace-sidebar:has([data-tooltip]) nav {
+  overflow: visible;
+}
+
+.workspace-sidebar nav button[data-tooltip] {
+  position: relative;
+  overflow: visible;
+}
+
+.workspace-sidebar nav button[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translate(4px, -50%);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #173a30;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms, transform 150ms;
+  z-index: 101;
+}
+
+.workspace-sidebar nav button[data-tooltip]:is(
+  :hover, :focus-visible
+)::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+/* Responsive card dimensions */
+
+@media (max-width: 768px) {
+  .gallery-card,
+  .overview-workflow > button {
+    min-height: 168px;
+    padding: 18px;
+  }
+
+  .gallery-card .gallery-number {
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-sidebar nav button[data-tooltip]::after {
+    transition: none;
+  }
+}
+
+/* Final navigation system */
+
+.chapter-navigation,
+.scene-navigation-row,
+.scene-navigation-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chapter-navigation button {
+  font-size: 13px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.workspace-topbar .present-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 20px;
+  background: #183c32;
+  color: #fff;
+  border: 1px solid #183c32;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.workspace-topbar .present-action:hover {
+  background: #24634f;
+  color: #fff;
+}
+
+.gallery-toolbar.scene-navigation {
+  position: sticky;
+  top: 80px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 16px;
+  margin: 12px 0 20px;
+  background: #fff;
+  border: 1px solid #d8e1d8;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgb(24 60 50 / 5%);
+}
+
+.scene-navigation-row {
+  justify-content: space-between;
+}
+
+.scene-navigation-title {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 140px;
+  text-align: center;
+}
+
+.scene-navigation-title small {
+  color: #58655e;
+  font-size: 12px;
+}
+
+.scene-navigation-title strong {
+  color: #183c32;
+  font-size: 16px;
+}
+
+.scene-navigation button {
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.scene-navigation-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #e4ece0;
+}
+
+.scene-navigation-progress > div {
+  height: 100%;
+  background: #24634f;
+  border-radius: 5px;
+  transition: width 200ms ease;
+}
+
+.gallery-deck:fullscreen .scene-navigation {
+  top: 0;
+}
+
+@media (max-width: 768px) {
+  .gallery-toolbar.scene-navigation {
+    position: static;
+  }
+
+  .scene-navigation-title {
+    text-align: left;
+  }
+
+  .scene-navigation-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .chapter-navigation button {
+    font-size: 12px;
+  }
+}
+
+/* Shared hero dimensions */
+
+.studio-workspace .workspace-hero,
+.studio-workspace :is(section, div, header):has(
+  > figure.workspace-photo img[src^="/images/hero-"]
+) {
+  min-height: 420px;
+  padding-block: 32px;
+  align-items: center;
+}
+
+.studio-workspace .workspace-hero .workspace-photo,
+.studio-workspace .workspace-photo:has(
+  img[src^="/images/hero-"]
+) {
+  width: 100%;
+  max-width: none;
+}
+
+.studio-workspace .workspace-hero .workspace-photo img,
+.studio-workspace .workspace-photo img[src^="/images/hero-"] {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 28vw, 380px);
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+  .studio-workspace .workspace-hero,
+  .studio-workspace :is(section, div, header):has(
+    > figure.workspace-photo img[src^="/images/hero-"]
+  ) {
+    min-height: auto;
+    padding-block: 24px;
+  }
+
+  .studio-workspace .workspace-hero .workspace-photo img,
+  .studio-workspace .workspace-photo img[src^="/images/hero-"] {
+    height: 240px;
+  }
+}

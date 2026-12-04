@@ -1,3 +1,4 @@
+import { TuningComparison } from "./TuningComparison";
 /** Visualize recorded model and threshold comparisons. */
 
 import { useState } from "react";
@@ -28,73 +29,8 @@ const pct = (value: number) =>
   `${(value * 100).toFixed(1)}%`;
 
 export function ModelMetricComparison() {
-  const [stage, setStage] = useState<
-    "default" | "tuned"
-  >("tuned");
-
-  const rows = [...candidates[stage]].sort(
-    (a, b) => b.f1 - a.f1
-  );
-
-  return (
-    <section className="workspace-panel">
-      <p className="eyebrow">Model comparison</p>
-      <h2>Which model performs best?</h2>
-      <p>
-        F1 balances precision and recall. Recall measures
-        how many actual positive cases the model captures.
-      </p>
-
-      <div className="workspace-controls">
-        <button aria-pressed={stage === "default"}
-          onClick={() => setStage("default")}>
-          Before tuning
-        </button>
-        <button aria-pressed={stage === "tuned"}
-          onClick={() => setStage("tuned")}>
-          After tuning
-        </button>
-      </div>
-
-      <div className="performance-chart">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} layout="vertical"
-            margin={{ top: 12, right: 30, bottom: 12, left: 8 }}>
-            <CartesianGrid stroke="#E2E7E1"
-              strokeDasharray="3 3" horizontal={false} />
-            <XAxis type="number" domain={[0, 1]}
-              tickFormatter={pct} />
-            <YAxis type="category" dataKey="model"
-              width={145} tick={{ fontSize: 12 }} />
-            <Tooltip />
-            <Legend />
-            <Bar dataKey="f1" name="Mean F1"
-              fill={FOREST} radius={[0, 5, 5, 0]} />
-            <Bar dataKey="recall" name="Mean recall"
-              fill={COPPER} radius={[0, 5, 5, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-
-      <div className="workspace-takeaway">
-        <strong>What does this tell us?</strong>
-        <p>
-          {rows[0].model} has the highest recorded mean F1.
-          {" "}
-          {[...rows].sort((a, b) =>
-            b.recall - a.recall)[0].model}
-          {" "}has the highest mean recall.
-          The primary selection metric is F1.
-        </p>
-      </div>
-
-      <p className="caption">
-        Source: saved notebook results.
-        Five-fold training cross-validation, not test performance.
-      </p>
-    </section>
-  );
-}
+    return <TuningComparison />;
+  }
 
 type Metric = "F1" | "Recall" | "Precision" | "Flag Rate";
 
@@ -167,7 +103,7 @@ export function ThresholdPerformance({ evidence }: {
       </div>
 
       <div className="performance-chart">
-        <ResponsiveContainer width="100%" height="100%">
+        <div className="responsive-chart-canvas"><ResponsiveContainer width="100%" height="100%">
           <LineChart data={rows}
             margin={{ top: 15, right: 28, bottom: 15, left: 10 }}>
             <CartesianGrid stroke="#E2E7E1"
@@ -193,7 +129,7 @@ export function ThresholdPerformance({ evidence }: {
               />
             )}
           </LineChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></div>
       </div>
 
       <div className="threshold-control">

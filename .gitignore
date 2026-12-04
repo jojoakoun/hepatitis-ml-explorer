@@ -77,3 +77,7 @@ local-checkpoints/
 *.tmp
 *.bak
 *.zip
+
+# Cloud-provisioned resources
+/model-bundle.json
+/image-bundle.json

@@ -185,3 +185,15 @@ audit: log-dir
 log: log-dir
 	@touch "$(LOG)"
 	@open -R "$(LOG)"
+
+# ==================================================
+# Production release
+# ==================================================
+
+.PHONY: production-assets production-check
+
+production-assets: log-dir
+	@$(RUN) $(PYTHON) scripts/package_images.py 2>&1 | tee -a "$(LOG)"
+
+production-check: log-dir
+	@$(RUN) bash scripts/check_production.sh 2>&1 | tee -a "$(LOG)"

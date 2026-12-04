@@ -177,17 +177,64 @@ export function SceneDeck({ children }: {
           </div>
         </>
       ) : (
-        <div className="gallery-toolbar">
-          <button onClick={() => setActive(null)}>
-            ← All sections
+
+    <div className="gallery-toolbar scene-navigation">
+      <div className="scene-navigation-row">
+        <button
+          className="section-index-button"
+          onClick={() => setActive(null)}
+          title="Return to all sections"
+        >
+          <span aria-hidden="true">▦</span> All sections
+        </button>
+
+        <div className="scene-navigation-title">
+          <small>Section {active + 1} of {scenes.length}</small>
+          <strong>{scenes[active].label}</strong>
+        </div>
+
+        <div className="scene-navigation-actions">
+          <button
+            disabled={active === 0}
+            onClick={() => navigate(active - 1)}
+            title="Previous section"
+          >
+            ‹ Previous
           </button>
 
-          <strong>{scenes[active].label}</strong>
+          <button
+            className="primary-action"
+            disabled={active === scenes.length - 1}
+            onClick={() => navigate(active + 1)}
+            title="Next section"
+          >
+            Next ›
+          </button>
 
-          <button onClick={expandScene}>
-            Expand view
+          <button
+            onClick={expandScene}
+            title="Toggle section fullscreen"
+            aria-label="Toggle section fullscreen"
+          >
+            ⛶
           </button>
         </div>
+      </div>
+
+      <div
+        className="scene-navigation-progress"
+        role="progressbar"
+        aria-label="Section progress"
+        aria-valuemin={0}
+        aria-valuemax={scenes.length}
+        aria-valuenow={active + 1}
+      >
+        <div style={{
+          width: `${(active + 1) / scenes.length * 100}%`
+        }} />
+      </div>
+    </div>
+
       )}
 
       <div className="scene-scroll"
@@ -202,21 +249,7 @@ export function SceneDeck({ children }: {
         )}
       </div>
 
-      {active !== null &&
-        <div className="scene-footer">
-          <button disabled={active === 0}
-            onClick={() => navigate(active - 1)}>
-            Previous section
-          </button>
 
-          <span>{active + 1} / {scenes.length}</span>
-
-          <button className="primary-action"
-            disabled={active === scenes.length - 1}
-            onClick={() => navigate(active + 1)}>
-            Next section
-          </button>
-        </div>}
     </div>
   );
 }

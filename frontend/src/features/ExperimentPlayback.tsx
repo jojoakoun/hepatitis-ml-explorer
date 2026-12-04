@@ -496,7 +496,7 @@ export function FinalTestPlayback({
       </>}
 
       {player.step >= 2 && (
-        <table className="experiment-matrix">
+        <div className="responsive-table"><table className="experiment-matrix">
           <thead>
             <tr>
               <th>Actual outcome</th>
@@ -516,7 +516,7 @@ export function FinalTestPlayback({
               <td>TP <strong>{test.TP}</strong></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       )}
 
       {player.step >= 3 && (

@@ -39,12 +39,37 @@ function AuthorPhoto() {
         onError={() => setMissing(true)} />;
 }
 
-function Photo({ file, alt, credit }: {
+type PhotoProps = {
+  file: string;
+  alt: string;
+  credit: string;
+};
+
+function Photo(props: PhotoProps) {
+  return <PhotoContent key={props.file} {...props} />;
+}
+
+function PhotoContent({ file, alt, credit }: {
   file: string;
   alt: string;
   credit: string;
 }) {
   const [missing, setMissing] = useState(false);
+
+  const heroMetadata: Record<string, {
+    alt: string;
+    credit: string;
+  }> = {
+    "hero-training.jpg": {
+      alt: "Researcher working with laboratory computer equipment",
+      credit: "Tima Miroshnichenko",
+    },
+    "hero-evaluation.jpg": {
+      alt: "Detailed review of printed statistical charts",
+      credit: "Lukas Blazek",
+    },
+  };
+
 
   return (
     <figure className="workspace-photo">
@@ -52,9 +77,9 @@ function Photo({ file, alt, credit }: {
         ? <div className="workspace-photo-fallback">
             Editorial image unavailable
           </div>
-        : <img src={`/images/${file}`} alt={alt}
+        : <img src={`/images/${file}`} alt={heroMetadata[file]?.alt ?? alt}
             onError={() => setMissing(true)} />}
-      <figcaption>{credit} · Pexels</figcaption>
+      <figcaption>{heroMetadata[file]?.credit ?? credit} · Pexels</figcaption>
     </figure>
   );
 }
@@ -275,7 +300,7 @@ function Deployment({ evidence }: {
         <p className="eyebrow">Verified model</p>
         <h2>Which model is running?</h2>
 
-        <table>
+        <div className="responsive-table"><table>
           <tbody>
             <tr><th>Model</th><td>{evidence.model}</td></tr>
             <tr><th>Training source</th>
@@ -286,7 +311,7 @@ function Deployment({ evidence }: {
               <td>{evidence.deployment_decision}</td></tr>
             <tr><th>Clinical use</th><td>Not authorized</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <details className="evidence-details">
           <summary>Verify model checksum</summary>
@@ -310,7 +335,36 @@ function Deployment({ evidence }: {
 
 export default function StudioApp() {
   const [page, setPage] = useState(0);
-  const [sidebar, setSidebar] = useState(true);
+  const [sidebar, setSidebar] = useState(
+    () => window.innerWidth > 1024
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1024px)");
+    const update = () => setSidebar(!media.matches);
+
+    media.addEventListener("change", update);
+
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!sidebar || window.innerWidth > 1024) return;
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSidebar(false);
+    };
+
+    document.addEventListener("keydown", close);
+
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", close);
+    };
+  }, [sidebar]);
   const [evidence, setEvidence] = useState<Evidence | null>(null);
   const [error, setError] = useState("");
   const [fullscreen, setFullscreen] = useState(false);
@@ -341,6 +395,7 @@ export default function StudioApp() {
 
   function navigate(next: number) {
     setPage(next);
+    if (window.innerWidth <= 1024) setSidebar(false);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
@@ -362,6 +417,17 @@ export default function StudioApp() {
     }`}>
       <header className="workspace-topbar" data-presentation-revision="research-final">
         <div className="workspace-topbar-brand">
+          <button className="mobile-menu-trigger"
+            aria-label="Open navigation menu"
+            aria-expanded={sidebar}
+            aria-controls="project-sidebar"
+            onClick={() => setSidebar(true)}>
+            <svg width="22" height="22" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor"
+              strokeWidth="1.8" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
 
 
           <div>
@@ -371,23 +437,57 @@ export default function StudioApp() {
         </div>
 
         <div className="workspace-topbar-actions">
-          <button className="workspace-fullscreen"
-            onClick={toggleFullscreen}>
-            {fullscreen ? "Exit fullscreen" : "Presentation mode"}
-          </button>
+
+    <nav className="chapter-navigation"
+      aria-label="Chapter navigation">
+
+      <button disabled={page === 0}
+        onClick={() => navigate(page - 1)}
+        title="Previous chapter">
+        ‹ Previous chapter
+      </button>
+
+      <button disabled={page === pages.length - 1}
+        onClick={() => navigate(page + 1)}
+        title="Next chapter">
+        Next chapter ›
+      </button>
+    </nav>
+
+    <button className="workspace-fullscreen present-action"
+      aria-pressed={fullscreen}
+      onClick={toggleFullscreen}>
+      <svg width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" strokeWidth="1.7"
+        aria-hidden="true">
+        <rect x="3" y="3" width="18" height="13" rx="2" />
+        <path d="M12 16v5M8 21h8M7 8l3 3 6-6" />
+      </svg>
+      {fullscreen ? "Exit presentation" : "Present"}
+    </button>
+
 
 
         </div>
       </header>
 
-      <aside className="workspace-sidebar">
+      {sidebar && (
+        <button className="mobile-menu-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setSidebar(false)} />
+      )}
+
+      <aside id="project-sidebar" className="workspace-sidebar">
         <div className="sidebar-brand">
           <strong>ML Studio</strong>
           <button className="sidebar-collapse"
             aria-label={sidebar ? "Collapse sidebar" : "Expand sidebar"}
             aria-expanded={sidebar}
             onClick={() => setSidebar(value => !value)}>
-            {sidebar ? "‹" : "›"}
+            <span className="desktop-chevron">
+              {sidebar ? "‹" : "›"}
+            </span>
+            <span className="mobile-close">×</span>
           </button>
         </div>
         <p className="sidebar-label">Workspace</p>
@@ -395,7 +495,8 @@ export default function StudioApp() {
         <nav aria-label="Project navigation">
           {pages.map((item, index) =>
             <button key={item.number}
-              title={item.title}
+              title={sidebar ? item.title : undefined}
+              data-tooltip={sidebar ? undefined : item.title}
               aria-label={item.title}
               className={page === index ? "active" : ""}
               aria-current={page === index ? "page" : undefined}
@@ -444,19 +545,7 @@ export default function StudioApp() {
           </div>}
         </>}
 
-        <footer className="workspace-footer">
-          <button disabled={page === 0}
-            onClick={() => navigate(page - 1)}>
-            ← Previous chapter
-          </button>
 
-          <span>{pages[page].title}</span>
-
-          <button disabled={page === pages.length - 1}
-            onClick={() => navigate(page + 1)}>
-            Next chapter →
-          </button>
-        </footer>
       </main>
     </div>
   );

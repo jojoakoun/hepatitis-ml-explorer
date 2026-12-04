@@ -28,6 +28,7 @@ def check_ports():
     for port in (BACKEND_PORT, FRONTEND_PORT):
         with socket.socket() as server:
             try:
+                server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
                 server.bind(("127.0.0.1", port))
             except OSError:
                 raise RuntimeError(

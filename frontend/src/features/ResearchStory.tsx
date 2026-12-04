@@ -172,9 +172,12 @@ export function BaselineStory({ evidence }: {
   );
 }
 
-export function CandidateComparison({ evidence }: {
-  evidence: Evidence;
-}) {
+export function CandidateComparison({
+    evidence, section = "all"
+  }: {
+    evidence: Evidence;
+    section?: "all" | "algorithms" | "charts" | "selection";
+  }) {
   const baseline = Math.max(
     ...evidence.cv_comparison
       .filter(row => row.Type.toLowerCase() === "no-skill baseline")
@@ -187,7 +190,9 @@ export function CandidateComparison({ evidence }: {
 
   return (
 <section className="panel">
-<SceneDeck><div data-scene="Candidate algorithms">
+<>
+    {(section === "all" || section === "algorithms") && (
+    <div data-scene="Candidate algorithms">
       <div className="research-photo"><div className="editorial-copy">
         <p className="eyebrow">02 · Introduce learning</p>
         <h2>Can a trained model outperform simple rules?</h2>
@@ -213,7 +218,10 @@ export function CandidateComparison({ evidence }: {
         )}
       </div>
 
-</div><div data-scene="Comparison charts">
+</div>
+  )}
+{(section === "all" || section === "charts") && (
+    <div data-scene="Comparison charts">
       <h2>03 · Compare and tune the candidates</h2>
 
       <p>
@@ -224,7 +232,10 @@ export function CandidateComparison({ evidence }: {
 
       <CandidateChart />
 
-</div><div data-scene="Selection evidence">
+</div>
+  )}
+{(section === "all" || section === "selection") && (
+    <div data-scene="Selection evidence">
       <h3>Why Logistic Regression was selected</h3>
       <p>
         F1 measures the balance between finding positive
@@ -309,7 +320,9 @@ export function CandidateComparison({ evidence }: {
         Training cross-validation only. Not independent
         test performance. Values retain notebook rounding.
       </p>
-</div></SceneDeck>
+</div>
+  )}
+  </>
 </section>
   );
 }

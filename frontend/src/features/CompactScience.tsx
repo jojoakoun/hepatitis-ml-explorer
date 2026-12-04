@@ -1,3 +1,4 @@
+import { TuningComparison } from "../components/TuningComparison";
 /** Compact, interpretable scientific visualizations. */
 
 import { useEffect, useState } from "react";
@@ -41,154 +42,11 @@ const measures = [
   }
 ] as const;
 
-export function CandidateChart({
-  visible = 5
-}: {
-  visible?: number;
-}) {
-  const [metric, setMetric] = useState("all");
-
-  const active = measures.filter(
-    m => metric === "all"
-      ? ["f1", "recall", "precision"].includes(m.key)
-      : m.key === metric
-  );
-
-  const names: Record<string, string> = {
-    "Logistic Regression": "Logistic Reg.",
-    "Random Forest": "Random Forest",
-    "Decision Tree": "Decision Tree"
-  };
-
-  const data = candidates.tuned.map((row, index) => {
-    const original = candidates.default.find(
-      item => item.model === row.model
-    );
-
-    if (!original) {
-      throw new Error("Missing default model evidence.");
-    }
-
-    const values: Record<string, string | number | null> = {
-      model: names[row.model] ?? row.model
-    };
-
-    for (const m of measures) {
-      values[`${m.key}_before`] =
-        index < visible ? original[m.key] * 100 : null;
-
-      values[`${m.key}_after`] =
-        index < visible ? row[m.key] * 100 : null;
-    }
-
-    return values;
-  });
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  return (
-    <section className="compact-chart">
-      <div className="compact-toolbar">
-        <div>
-          <h3>Before and after tuning</h3>
-          <p className="caption">
-            Mean cross-validation scores. Higher is better.
-          </p>
-        </div>
-
-        <label>
-          Compare metrics
-          <select value={metric}
-            title="Choose which model performance measures to compare."
-            onChange={e => setMetric(e.target.value)}>
-            <option value="all">F1, recall and precision</option>
-            {measures.map(m =>
-              <option key={m.key} value={m.key}>
-                {m.label}
-              </option>
-            )}
-          </select>
-        </label>
-      </div>
-
-      <ResponsiveContainer width="100%" height={320}>
-        <BarChart data={data} barGap={3}
-          barCategoryGap="18%"
-          margin={{ top: 12, right: 12, left: 0, bottom: 12 }}>
-
-          <CartesianGrid strokeDasharray="3 3"
-            vertical={false} />
-
-          <XAxis dataKey="model" interval={0}
-            tick={{ fontSize: 11 }} />
-
-          <YAxis domain={[0, 100]}
-            tickFormatter={v => `${v}%`} />
-
-          <Tooltip
-            formatter={value =>
-              `${Number(value).toFixed(2)}%`
-            } />
-
-          <Legend wrapperStyle={{ fontSize: 12 }} />
-
-          {active.flatMap(m => [
-            <Bar key={`${m.key}_before`}
-              dataKey={`${m.key}_before`}
-              name={`${m.label} before`}
-              fill={m.color} fillOpacity={.45}
-              isAnimationActive={!reducedMotion}
-              animationDuration={450} />,
-            <Bar key={`${m.key}_after`}
-              dataKey={`${m.key}_after`}
-              name={`${m.label} after`}
-              fill={m.color}
-              isAnimationActive={!reducedMotion}
-              animationDuration={450} />
-          ])}
-        </BarChart>
-      </ResponsiveContainer>
-
-      <div className="compact-reading">
-        <strong>How to read this chart</strong>
-        {active.map(m =>
-          <p key={m.key}>
-            <strong>{m.label}:</strong> {m.meaning}
-          </p>
-        )}
-
-        {visible === 5 && active.map(m => {
-          const best = [...candidates.tuned].sort(
-            (a, b) => b[m.key] - a[m.key]
-          )[0];
-
-          return (
-            <p key={`best-${m.key}`}>
-              {best.model} has the highest recorded
-              tuned {m.label}:
-              {" "}{(best[m.key] * 100).toFixed(2)}%.
-            </p>
-          );
-        })}
-
-        <p>
-          Logistic Regression was selected using mean F1,
-          not recall or precision alone.
-          Small score differences do not establish
-          statistically significant superiority.
-        </p>
-      </div>
-
-      <p className="caption">
-        Source: recorded notebook cross-validation.
-        Before means default hyperparameters; after means
-        tuned hyperparameters. Both are fitted models.
-      </p>
-    </section>
-  );
-}
+export function CandidateChart(
+    { visible = 5 }: { visible?: number }
+  ) {
+    return <TuningComparison visible={visible} />;
+  }
 
 export function DatasetFlow({ splits }: {
   splits: { train: number; validation: number; test: number };
