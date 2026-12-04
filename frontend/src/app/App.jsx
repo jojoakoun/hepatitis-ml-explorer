@@ -180,7 +180,8 @@ function Evaluation({ evidence }) {
         <Metric label="Test ROC-AUC" value={evidence.test_scorecard["ROC-AUC"].toFixed(3)}/>
       </div>
 
-      <Explanation title="Where do the test results come from?">
+      <div data-scene="Test results and model source">
+<Explanation title="Where do the test results come from?">
         <p>
           The test scorecard records the evaluation on
           held-out observations. The calibration and
@@ -200,6 +201,7 @@ function Evaluation({ evidence }) {
           <pre>{JSON.stringify(evidence.test_scorecard, null, 2)}</pre>
         </details>
       </Explanation>
+</div>
 
       <div data-scene="Understand calibration"><CalibrationLesson /></div>
 
