@@ -1,0 +1,79 @@
+# ==================================================
+# Operating system and editor files
+# ==================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ==================================================
+# Python environment and generated files
+# ==================================================
+.venv/
+.venv-clean/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==================================================
+# Node.js and frontend builds
+# ==================================================
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# ==================================================
+# Private research materials
+# ==================================================
+/artifacts/
+/deployment/
+/data/
+/datasets/
+/snapshots/
+/hepatitis/
+*.joblib
+*.pickle
+*.pkl
+*.ipynb
+*.csv
+*.parquet
+golden_set.json
+reference.json
+
+# ==================================================
+# Local photographs and generated media
+# ==================================================
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.JPG
+*.JPEG
+*.PNG
+*.WEBP
+
+# ==================================================
+# Credentials and private configuration
+# ==================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==================================================
+# Local checkpoints and temporary files
+# ==================================================
+local-checkpoints/
+*.log
+*.tmp
+*.bak
+*.zip
