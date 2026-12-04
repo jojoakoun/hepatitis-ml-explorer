@@ -92,6 +92,7 @@ assets: log-dir
 # ==================================================
 
 dev: log-dir
+	@$(MAKE) stop
 	@$(RUN) bash scripts/dev.sh \
 		2>&1 | tee -a "$(LOG)"
 
@@ -100,7 +101,6 @@ stop: log-dir
 		2>&1 | tee -a "$(LOG)"
 
 restart:
-	@$(MAKE) stop
 	@$(MAKE) dev
 
 dev-status:

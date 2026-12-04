@@ -1,3 +1,4 @@
+import { AlgorithmLearningLab } from "../components/AlgorithmLearningLab";
 import { AlgorithmGallery } from "../components/AlgorithmGallery";
 import { themeColors } from "../styles/theme-colors";
 import { CandidateChart } from "./CompactScience";
@@ -149,6 +150,7 @@ export function CandidateComparison({ evidence, section = "all" }) {
     <>
     {(section === "all" || section === "algorithms") && (<div data-scene="Candidate algorithms">
         <AlgorithmGallery descriptions={modelDescriptions}/>
+          <AlgorithmLearningLab />
         </div>)}
         {(section === "all" || section === "charts") && (<div data-scene="Comparison charts">
       <h2>03 · Compare and tune the candidates</h2>

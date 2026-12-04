@@ -149,11 +149,10 @@ function Experiment({ evidence }) {
       <div data-scene="Selection evidence">
         <CandidateComparison evidence={evidence} section="selection"/>
       </div>
-      <div data-scene="Additional comparison evidence">
-        <details className="evidence-details">
-          <summary>Inspect supplementary F1 and recall chart</summary>
+      <div data-scene="Impact of hyperparameter tuning">
+        <section className="panel">
           <ModelMetricComparison />
-        </details>
+        </section>
         <p className="caption">
           F1 balances precision and recall. Recall measures
           how many actual positives are detected.
