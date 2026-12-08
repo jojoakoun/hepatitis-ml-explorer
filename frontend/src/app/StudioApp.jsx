@@ -1,3 +1,4 @@
+import { WhatIfPredictionLab } from "../components/WhatIfPredictionLab";
 import LearningReflection from "../features/LearningReflection";
 import { NavigationIcon } from "../components/ScientificVisuals";
 /** Main research workspace and presentation navigation. */
@@ -214,6 +215,9 @@ function Deployment({ evidence }) {
         <DeploymentCard />
       </div>
 
+      <div data-scene="Interactive prediction lab">
+        <WhatIfPredictionLab />
+      </div>
       <div data-scene="Make a prediction">
         <ScoreStudio />
       </div>

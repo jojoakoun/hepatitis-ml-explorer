@@ -1,0 +1,146 @@
+.what-if-lab,
+.what-if-lab form {
+  display: grid;
+  gap: 20px;
+}
+
+.what-if-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.what-if-field {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  background: #f7f3ef;
+  border: 1px solid #e5dcd6;
+  border-radius: 12px;
+}
+
+.what-if-field label {
+  font-weight: 700;
+  color: #54283c;
+}
+
+.what-if-field input[type="number"],
+.what-if-toolbar select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  background: white;
+  color: #54283c;
+  border: 1px solid #e5dcd6;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.what-if-field input[type="range"] {
+  width: 100%;
+  accent-color: #54283c;
+}
+
+.what-if-field input[aria-invalid="true"] {
+  border-color: #b33a3a;
+}
+
+.what-if-limits {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #796b72;
+}
+
+.what-if-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.what-if-toolbar label {
+  flex: 1;
+  min-width: 180px;
+}
+
+.what-if-toolbar button {
+  padding: 12px 18px;
+  border: 1px solid #e5dcd6;
+  border-radius: 8px;
+  background: white;
+  color: #54283c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.what-if-toolbar .primary-action {
+  background: #54283c;
+  color: white;
+}
+
+.what-if-toolbar button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.what-if-note {
+  padding: 16px;
+  background: #f7f3ef;
+  border-radius: 8px;
+}
+
+.what-if-note table {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.what-if-result {
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 14px;
+  background: #54283c;
+  color: white;
+}
+
+.what-if-class {
+  font-size: clamp(36px, 6vw, 64px);
+  color: #e7cad8;
+}
+
+.what-if-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+}
+
+.what-if-metrics div {
+  display: grid;
+  gap: 8px;
+}
+
+.what-if-metrics strong {
+  font-size: 24px;
+}
+
+.what-if-meter {
+  position: relative;
+  height: 14px;
+  background: #765062;
+  border-radius: 8px;
+}
+
+.what-if-meter div {
+  height: 100%;
+  background: #b68b59;
+  border-radius: 8px;
+}
+
+.what-if-meter span {
+  position: absolute;
+  top: -5px;
+  height: 24px;
+  width: 3px;
+  background: #f3d795;
+}

@@ -158,3 +158,56 @@ app.include_router(studio_router)
 from backend.pipeline_lab import router as lab_router
 
 app.include_router(lab_router)
+
+
+@app.post("/api/lab/what-if")
+def what_if_prediction(payload: PredictionRequest):
+    """Score bounded fictional records in the local sandbox."""
+    import json
+    import math
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+
+    ranges = json.loads(
+        (
+            root
+            / "frontend/src/evidence/what-if-ranges.json"
+        ).read_text()
+    )["ranges"]
+
+    if len(payload.rows) != 1:
+        raise HTTPException(
+            status_code=400,
+            detail="Expected one fictional record.",
+        )
+
+    row = payload.rows[0]
+
+    for name, bounds in ranges.items():
+        value = row.get(name)
+
+        if isinstance(value, bool):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Invalid value: {name}",
+            )
+
+        try:
+            number = float(value)
+        except (TypeError, ValueError, OverflowError):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Invalid value: {name}",
+            ) from None
+
+        if (
+            not math.isfinite(number)
+            or not bounds["min"] <= number <= bounds["max"]
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Outside observed dataset range: {name}",
+            )
+
+    return predict(payload)

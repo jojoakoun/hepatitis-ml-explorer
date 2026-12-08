@@ -1,0 +1,92 @@
+{
+  "source": "UCI Hepatitis dataset",
+  "sha256": "9971f9d18abb4fc9dd6749eefb0f864b36fa7bdd59f54188c0b148a5c28214bc",
+  "records": 155,
+  "ranges": {
+    "age": {
+      "label": "Age",
+      "min": 7.0,
+      "max": 78.0,
+      "median": 39.0,
+      "observed": 155
+    },
+    "bilirubin": {
+      "label": "Bilirubin",
+      "min": 0.3,
+      "max": 8.0,
+      "median": 1.0,
+      "observed": 149
+    },
+    "albumin": {
+      "label": "Albumin",
+      "min": 2.1,
+      "max": 6.4,
+      "median": 4.0,
+      "observed": 139
+    },
+    "sgot": {
+      "label": "SGOT",
+      "min": 14.0,
+      "max": 648.0,
+      "median": 58.0,
+      "observed": 151
+    },
+    "protime": {
+      "label": "Protime",
+      "min": 0.0,
+      "max": 100.0,
+      "median": 61.0,
+      "observed": 88
+    }
+  },
+  "verified_examples": {
+    "A": {
+      "live": {
+        "age": 7.0,
+        "bilirubin": 0.3,
+        "albumin": 6.4,
+        "sgot": 648.0,
+        "protime": 100.0
+      },
+      "die": {
+        "age": 78.0,
+        "bilirubin": 8.0,
+        "albumin": 2.1,
+        "sgot": 14.0,
+        "protime": 0.0
+      }
+    },
+    "B": {
+      "live": {
+        "age": 7.0,
+        "bilirubin": 0.3,
+        "albumin": 6.4,
+        "sgot": 648.0,
+        "protime": 100.0
+      },
+      "die": {
+        "age": 78.0,
+        "bilirubin": 8.0,
+        "albumin": 2.1,
+        "sgot": 14.0,
+        "protime": 0.0
+      }
+    },
+    "C": {
+      "live": {
+        "age": 7.0,
+        "bilirubin": 0.3,
+        "albumin": 6.4,
+        "sgot": 648.0,
+        "protime": 100.0
+      },
+      "die": {
+        "age": 78.0,
+        "bilirubin": 8.0,
+        "albumin": 2.1,
+        "sgot": 14.0,
+        "protime": 0.0
+      }
+    }
+  }
+}
