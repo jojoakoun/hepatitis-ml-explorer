@@ -42,8 +42,7 @@ export function ScoreStudio() {
       <p className="eyebrow">Make a prediction</p>
       <h2>How is the score calculated?</h2>
       <p>
-        Choose a fictional record. The saved model prepares the input,
-        calculates a score and applies the decision threshold.
+        Choose a fictional record. The lightweight inference engine reconstructs the verified model score from the original Python preprocessing results.
         No real patient data is used.
       </p>
 
@@ -62,7 +61,7 @@ export function ScoreStudio() {
         </label>
 
         <button className="primary-action" disabled={busy} onClick={explain}>
-          {busy ? "Calculating..." : "Run saved model"}
+          {busy ? "Calculating..." : "Reconstruct model score"}
         </button>
       </div>
 
@@ -195,7 +194,7 @@ export function ScoreStudio() {
         </p>
 
         <details className="evidence-details">
-          <summary>Inspect the live API response</summary>
+          <summary>Inspect the verified API response</summary>
           <pre>{JSON.stringify(result, null, 2)}</pre>
         </details>
         </div></FocusTabs>
@@ -222,8 +221,8 @@ export function TrainingStudio() {
         }
     }
     return (<section className="panel studio-panel">
-      <p className="eyebrow">Independent training sandbox</p>
-      <h2>Train a separate example model</h2>
+      <p className="eyebrow">Independent training experiment</p>
+      <h2>Explore a separate trained model</h2>
       <p>
         Logistic Regression learns coefficients by minimizing
         a loss function with a regularization penalty.
@@ -231,7 +230,7 @@ export function TrainingStudio() {
       </p>
       <p>
         This experiment uses two fictional features and twelve
-        synthetic observations. It does not retrain or replace
+        synthetic observations. This deployment replays verified Python training results. It does not retrain or replace
         the official hepatitis model.
       </p>
 
@@ -250,14 +249,14 @@ export function TrainingStudio() {
         </label>
 
         <button className="primary-action" disabled={busy} onClick={train}>
-          {busy ? "Training..." : "Train sandbox model"}
+          {busy ? "Loading..." : "Load verified training results"}
         </button>
       </div>
 
       {error && <p role="alert">{error}</p>}
 
       {result && <div className="studio-reveal">
-        <h3>Actual training results</h3>
+        <h3>Verified Python training results</h3>
 
         <FitResultPlayback result={result}/>
         <div className="learning-formula">
