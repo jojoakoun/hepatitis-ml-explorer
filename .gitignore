@@ -81,3 +81,6 @@ local-checkpoints/
 # Cloud-provisioned resources
 /model-bundle.json
 /image-bundle.json
+
+# Cloudflare local resources
+.wrangler/

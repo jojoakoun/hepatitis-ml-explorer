@@ -154,7 +154,7 @@ function PipelinePlayback({ result }) {
       </div>
 
       <p className="caption">
-        Real fitted transformations executed by FastAPI.
+        Verified fitted transformations recorded from the Python pipeline.
         Playback reveals the recorded stages; it does not
         refit preprocessing or alter the saved model.
       </p>
@@ -186,10 +186,10 @@ export function PipelineLab() {
         }
     }
     return (<section className="panel studio-panel">
-      <p className="eyebrow">Live execution laboratory</p>
+      <p className="eyebrow">Verified preprocessing laboratory</p>
       <h2>How do we prepare the model inputs?</h2>
       <p>
-        Select a fictional input and run the verified fitted
+        Select a fictional input and explore the recorded fitted
         preprocessing pipeline. Inspect every intermediate
         DataFrame or transformed array.
       </p>
@@ -210,7 +210,7 @@ export function PipelineLab() {
         </label>
 
         <button className="primary-action" disabled={busy} onClick={() => run(false)}>
-          {busy ? "Executing..." : "Run preprocessing pipeline"}
+          {busy ? "Loading..." : "Explore preprocessing results"}
         </button>
       </div>
 
@@ -268,12 +268,12 @@ export function PipelineLab() {
         <p className="eyebrow">Independent feature experiment</p>
         <h2>Can we create more useful features?</h2>
         <p>
-          Execute the original feature-engineering transformer.
+          Explore verified outputs from the original feature-engineering transformer.
           This experiment is separate from the selected model.
         </p>
 
         <button className="primary-action" disabled={busy} onClick={() => run(true)}>
-          Generate candidate features
+          Explore candidate features
         </button>
 
         {engineered && <div className="lab-step-reveal">

@@ -172,7 +172,7 @@ function AboutProject() {
             ["Scientific evaluation",
                 "Independent testing, calibration and decision analysis."],
             ["Software engineering",
-                "An interactive React application with FastAPI."]
+                "An interactive React application with Cloudflare Workers and verified Python research evidence."]
         ].map(([title, description], index) => <article key={title}>
               <small>0{index + 1}</small>
               <h3>{title}</h3>
@@ -185,7 +185,7 @@ function AboutProject() {
         <div className="research-technologies">
           {[
             "Python", "Pandas", "NumPy",
-            "Scikit-learn", "FastAPI",
+            "Scikit-learn", "FastAPI (reference)", "Cloudflare Workers",
             "React", "JavaScript", "Recharts"
         ].map(name => <span key={name}>{name}</span>)}
         </div>
